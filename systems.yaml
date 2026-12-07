@@ -1,0 +1,242 @@
+# systems.yaml — single source of truth for Arshad Abbasia's GitHub profile v3
+# Verified 2026-12-07 from repo READMEs (checked live via GitHub connector) and
+# ~/workspace/profile-readme/TOOLS-SECTIONS-v3.md. No invented numbers.
+# Rule: a tool listed under "used" must be wired/tested/installed in a catalog
+# row, a pyproject, or a run. Scouted tools are labelled scouted, never used.
+profile:
+  name: Arshad Abbasia
+  login: Astheno-sphere
+  tagline: "Mechanical engineer · transport modeller · MSc, HiMolde"
+  based: "Molde, Norway"
+  rule: "Reproduce first, pictures last. No number reaches a film, a post, or a table until it has passed a gate — and synthetic numbers are labelled synthetic."
+  linkedin: https://www.linkedin.com/in/arshad-abbasiaa/
+  orcid: https://orcid.org/0000-0001-9461-9442
+  thesis_demo: https://trfhimolde.streamlit.app/
+# Real ferry route — OSM ferry route ref 33 "Molde-Vestnes", EPSG:25832,
+# from ~/workspace/molde-ferry/derived/molde_ferry_ferry_routes.parquet
+# (OSM data, extracted locally). 18 vertices, 11.5 km.
+# Endpoints: Molde ferjekai (406436.4, 6957603.5), Furneset ferjekai (401861.4, 6948252.0).
+# Duration "~33 min" is the established figure from the offshore work (ferry ref 33).
+route:
+  ref: 33
+  name: "Molde-Vestnes"
+  from: "Molde ferjekai"
+  to: "Furneset ferjekai"
+  length_km: 11.5
+  vertices: 18
+  duration: "~33 min"
+  points:
+    - [401861.4, 6948252.0]
+    - [402872.0, 6955082.7]
+    - [402914.2, 6955261.6]
+    - [402956.1, 6955373.3]
+    - [403000.4, 6955461.9]
+    - [403067.5, 6955574.9]
+    - [403153.6, 6955690.5]
+    - [403308.2, 6955876.9]
+    - [403463.8, 6956034.9]
+    - [403615.4, 6956170.5]
+    - [403740.4, 6956271.2]
+    - [403882.1, 6956354.6]
+    - [404043.3, 6956421.1]
+    - [404283.1, 6956502.7]
+    - [405511.6, 6956814.7]
+    - [405816.1, 6956975.3]
+    - [406335.8, 6957535.4]
+    - [406436.4, 6957603.5]
+  # Faint coastline for the hero map panel: OSM coastline, clipped to the
+  # route bbox expanded 1.2 km, simplified 80 m, segments <300 m dropped.
+  # 34 segments, 113 points, EPSG:25832 — same CRS as the route.
+  coastline:
+    - [[405124.8, 6956361.6], [405087.4, 6956395.2], [404967.9, 6956354.1], [404996.4, 6956330.7], [405124.8, 6956361.6]]
+    - [[406757.9, 6955624.4], [406949.1, 6955720.3], [406759.8, 6955698.4]]
+    - [[404757.4, 6955493.1], [404571.3, 6955470.0], [404509.3, 6955428.2], [404670.3, 6955427.5], [404757.4, 6955493.1]]
+    - [[405390.3, 6955206.7], [406032.9, 6955316.3], [405886.3, 6955245.8]]
+    - [[401812.4, 6948382.5], [401487.8, 6948528.6], [400979.8, 6948408.9], [400719.3, 6948487.9]]
+    - [[403507.7, 6957401.8], [404741.5, 6957399.5]]
+    - [[402897.4, 6957438.3], [403230.3, 6957442.0]]
+    - [[405828.9, 6957467.6], [405939.7, 6957601.6], [406238.4, 6957580.8]]
+    - [[404837.9, 6957353.3], [405156.3, 6957209.5]]
+    - [[406357.5, 6957605.1], [406837.3, 6957520.7]]
+    - [[405773.3, 6955688.8], [405904.7, 6955753.0], [405748.3, 6955721.9]]
+    - [[407110.7, 6955826.6], [407190.6, 6955821.4], [407212.1, 6955862.3], [407018.8, 6955830.2], [407110.7, 6955826.6]]
+    - [[407369.3, 6954165.1], [407326.7, 6954159.9], [407204.5, 6954102.4], [407269.8, 6954116.7], [407369.3, 6954165.1]]
+    - [[407636.0, 6954232.1], [407412.9, 6954126.6], [407566.3, 6954169.0]]
+    - [[401894.1, 6947708.3], [401928.8, 6948049.0]]
+    - [[401990.8, 6947113.4], [401833.9, 6947487.0]]
+    - [[406285.6, 6955537.9], [405980.6, 6955521.9]]
+    - [[406606.8, 6955306.7], [406753.5, 6955372.5], [406557.6, 6955337.0]]
+    - [[402567.6, 6957218.7], [402478.2, 6957225.8], [402389.3, 6957220.5], [402608.6, 6957207.3], [402567.6, 6957218.7]]
+    - [[404997.1, 6955203.1], [403673.2, 6954968.3], [405390.3, 6955206.7]]
+    - [[403820.2, 6955372.4], [403975.3, 6955447.1], [403800.0, 6955404.2]]
+    - [[406878.6, 6955291.8], [406736.7, 6955268.3], [406696.6, 6955246.9], [406794.0, 6955245.3], [406878.6, 6955291.8]]
+    - [[405900.9, 6955512.1], [405522.3, 6955367.1]]
+    - [[405699.9, 6955681.4], [405646.2, 6955695.1], [405556.4, 6955657.7], [405668.6, 6955656.3], [405699.9, 6955681.4]]
+    - [[405394.5, 6955351.8], [404997.1, 6955203.1]]
+    - [[407527.1, 6955474.9], [407311.1, 6955400.8], [407536.6, 6955471.1]]
+    - [[404990.4, 6955529.1], [404853.0, 6955521.8], [404794.1, 6955487.5], [405028.6, 6955525.5], [404990.4, 6955529.1]]
+    - [[401035.1, 6957133.9], [402054.3, 6957461.3], [402227.4, 6957249.3], [402723.3, 6957191.3], [402690.3, 6957341.0], [402897.4, 6957438.3]]
+    - [[406411.5, 6955370.2], [406261.2, 6955399.6], [406411.3, 6955519.6], [406285.6, 6955537.9]]
+    - [[400661.0, 6957095.5], [401035.1, 6957133.9]]
+    - [[406042.8, 6955672.0], [405745.4, 6955634.1], [405880.9, 6955639.7], [405898.8, 6955527.3]]
+    - [[406955.0, 6957515.2], [407400.9, 6957534.3]]
+    - [[405521.8, 6957156.2], [405484.5, 6957259.7], [405702.3, 6957331.0]]
+    - [[405702.3, 6957331.0], [405645.5, 6957260.5], [405828.9, 6957467.6]]
+honest_counts:
+  public_repos: 10
+  stars_total: 5
+  followers: 0
+  as_of: "2026-12-07"
+  offshore_listed: 154
+  offshore_used: 49
+  offshore_used_split: "28 tested + 13 wired + 8 installed"
+  offshore_scouted: 101
+  nora_rows: 131
+  nora_wired: 48
+  nora_candidate: 56
+  nora_watch: 22
+  nora_parked: 5
+  knowledge_bank_skills: 3047
+  knowledge_bank_mcp: 84
+systems:
+  - name: computational_Logistics
+    short: "Estimated preferences drive commuters in an agent model across many futures and policy packages, judged on reaching the 2050 target."
+    proof_number: "60 futures × 25 packages"
+    mark: network
+    status: "Python · 87 tests in CI"
+    title: "Robust pathways to low-emission regional mobility — the PhD engine"
+    url: https://github.com/Astheno-sphere/computational_Logistics
+    what: "Estimated travel preferences (discrete choice model) drive commuters in an agent-based model, across many futures and policy packages. Each package is judged by the share of futures in which it reaches the 2050 target, and by whether it stays acceptable and affordable."
+    runs: "DCM → ABM → ensemble → robustness, PRIM, backcast milestones. 60 futures × 25 packages in the prototype. Real OpenStreetMap networks for Molde and Kristiansund. 87 tests in CI."
+    proof: "The chain runs end to end and its figures are rebuilt from code. Behaviour is synthetic and parameters illustrative — the README says so; the numbers show the chain works, not what will happen in Norway."
+  - name: offshore_simulations
+    short: "Papers become running simulations on a real map, checked against physics and the paper's own numbers, then rendered as short 2.5D film."
+    proof_number: "4 gates · 35% fault caught"
+    mark: trajectory
+    status: "Python · CI green"
+    title: "Offshore simulation studio — paper to film, with the gates first"
+    url: https://github.com/Astheno-sphere/offshore_simulations
+    what: "Operations-research papers on offshore supply vessels, ferries, helicopter crew transport, and offshore wind report results as tables. This repo turns a paper into a running simulation on a real map, checks it against physics and against the paper's own numbers, and only then renders it as a short 2.5D video."
+    runs: "Paper → scenario.yaml → solve (PyVRP · OR-Tools · Pyomo/HiGHS) → simulate in time (SimPy) → trajectory → corrector gates → scene → render. Trajectory contract: one row per vessel per moment. Real Oslofjord coastline (4,753 coastline ways fetched); sea lanes computed from the real coastline."
+    proof: "Four corrector gates caught a PyVRP index change that produced a plan 35% longer than the solver's objective, plus an overloaded vessel. Both would have looked fine on screen."
+  - name: NORA_BUILD_DAY
+    short: "Problem in, defended decision out — one demo per company, baseline then ML then optimisation, on real Norwegian data, running offline."
+    proof_number: "9 demos · 25 MCP tools"
+    mark: decision
+    status: "Python · 16 Dec 2026"
+    title: "NORA Build Day — a decision engine, not nine demos"
+    url: https://github.com/Astheno-sphere/NORA_BUILD_DAY
+    what: "Toolkit for Problem-Solving Day: AI Students Meet Companies (NORA + Digital Norway, 16 Dec 2026, Domus Bibliotheca, Oslo). Companies: Grieg, Siemens, FUSen, Statsbygg, Glitre Nett, Statens vegvesen. Problem statement in, defended decision out — one demo per company, baseline, then ML, then optimisation, on real Norwegian data, running offline."
+    runs: "25 MCP tools, CLI (nbd), GitHub Actions as the network arm (ci, daily fetch-data, weekly live-check), gates G0–G6. report.json is the only number source."
+    proof: "Live → cache → synthetic fallback, every output carrying its data_source. Demo numbers are from synthetic, seeded data and show the method — never presented as company results. Four of eight connectors answered live at the last check (NVDB, Trafikkdata, Brønnøysund, Entur); temperature, spot prices, and BarentsWatch AIS were still synthetic or unset."
+  - name: TRF-thesis
+    short: "One audit record, three obligations at once — retention, erasure, deletion — written as constraints and shown jointly satisfiable."
+    proof_number: "Sem I 95 · Sem II 0 · Z3 9/9"
+    mark: merkle
+    status: "Submitted 27 Nov 2026"
+    title: "Verifiable crypto-erasure for cross-border health data — the MSc thesis"
+    url: https://github.com/Astheno-sphere/TRF-thesis
+    extra_url: https://github.com/Astheno-sphere/TRF
+    extra_url_label: TRF
+    what: "MSc thesis, HiMolde, submitted 27 Nov 2026. Supervisor: Prof. João Ferreira. One audit record is bound by three obligations at once — a retention floor (EHDS), a right to erasure (GDPR Art. 17), and a deletion ceiling (EHDS Art. 68(12)). The thesis writes them as constraints and shows that under an accountability reading they are jointly satisfiable."
+    runs: "Crypto-Erasure by Invalidation — destroy a per-record payload key (AES-256-GCM) and keep accessor, event metadata, a commitment, and a logged invalidation entry in a tamper-evident Merkle log. Feasibility checker, bounded Z3 check, Streamlit viewer. Zenodo DOI 10.5281/zenodo.23819274."
+    proof: "Semantics I finds 95 violations across 90 of 200 records; Semantics II finds 0. 56 checks in the test suite. Not claimed: no novel cryptographic primitive, informal proofs, synthetic data, key destruction attested not proven, residue pseudonymised not anonymous."
+  - name: Birdye_Natal_ephimeris
+    in_progress: true
+    short: "A multi-stream astrology engine with a truth checker and bird-eye visualisation — ephemeris first, then systems, then the check."
+    proof_number: "25 systems · in progress"
+    mark: wheel
+    status: "Python · in progress"
+    title: "Birdye — a natal ephemeris engine, in progress"
+    url: https://github.com/Astheno-sphere/Birdye_Natal_ephimeris
+    what: "A multi-stream astrology engine with a truth checker and a bird-eye visualisation: ephemeris and timekeeping first, then systems, then a check of every claim against its source."
+    runs: "Created 4 Dec 2026. Early — listed here as work in progress, not as a finished system."
+    proof: "In progress; no finished-system claims."
+tools_sections:
+  - title: "World / Maps / GIS — the ground everything runs on"
+    job: "Real Norwegian geography under every simulation — coastline, roads, buildings, facilities — never a stock map, never a straight line over land."
+    tools: "OpenStreetMap + Overpass (POST) · Geofabrik Norway PBF + pyrosm · OSMnx · GeoPandas · Shapely · NetworkX · pyproj · Kartverket stedsnavn API · Sodir FactMaps · scikit-image · pydelatin"
+    proof: "Oslofjord: 4,753 coastline ways. Molde: 2,772 junctions, 9,178 buildings. Bergen world: 361,428 buildings."
+    repo: https://github.com/Astheno-sphere/offshore_simulations
+    scouted: "Kartverket DTM, GEBCO, PMTiles, QGIS MCP"
+    logos: [openstreetmap, qgis, geopandas]
+  - title: "Live Norway / Traffic / AIS — the data that moves"
+    job: "Real timetables, vehicle positions, and ship traffic feeding the Molde film and the NORA Grieg demo."
+    tools: "Entur GTFS + Journey Planner + Vehicle Positions · BarentsWatch AIS · MovingPandas · GTFS Kit · r5py · Datashader · NVDB API v4 · Trafikkdata GraphQL · Brønnøysund (brreg)"
+    proof: "Molde: 289 trips, 5,963 km, peak 67 at 07:35."
+    repo: https://github.com/Astheno-sphere/NORA_BUILD_DAY
+    scouted: "AISdb, Danish AIS datasets"
+    logos: [pandas]
+  - title: "Weather / Sea — the conditions that cancel flights"
+    job: "Real wind and wave hindcast deciding whether a helicopter or vessel can actually go."
+    tools: "MET Norway NORA3 + NorKyst v3 · Frost API · xarray + netCDF4 · hvakosterstrommen spot prices · PVGIS (EU JRC)"
+    proof: "One winter Dec 2024–Feb 2025, 2,160 h, wind max 30.9 m/s, Hs 0.02–11.74 m. Gribkovskaia helicopter pilot: lean 4-heli vs actual 5-heli through NORA3 winters."
+    repo: https://github.com/Astheno-sphere/offshore_simulations
+    scouted: "ERA5, Copernicus Marine, OpenDrift — '24 winters' is NOT done, one winter only"
+    logos: []
+  - title: "Solve / Optimise — the plan before the picture"
+    job: "Exact and heuristic optimisation, certified on small instances, never a picture of a plan that was never solved."
+    tools: "AMPL (amplpy) + HiGHS / CBC · Pyomo + HiGHS · OR-Tools (CP-SAT, routing) · PyVRP · Biogeme · EMA Workbench + PRIM · scipy.optimize · scikit-learn · LightGBM · statsmodels"
+    proof: "PhD engine: 60 futures × 25 packages, 1,500 runs. Biogeme Swissmetro LL −5214.9, N=6,768. NORA forecast MAPE 10.8% → 7.7% (synthetic)."
+    repo: https://github.com/Astheno-sphere/computational_Logistics
+    scouted: "ALNS, VROOM, Timefold, RL4CO"
+    logos: [scipy]
+  - title: "Simulate — many futures, same seeds"
+    job: "Discrete-event simulation in time, Monte Carlo with common random numbers, closed-loop replay — the trajectory is the one table everything shares."
+    tools: "SimPy · OpenCLSim · WOMBAT + ORBIT (NREL) · Taichi · PhiFlow · PyVista · trimesh · ensemble (ours) + regret ladder"
+    proof: "Offshore trajectory contract + gates 0–4; NORA gates G0–G6."
+    repo: https://github.com/Astheno-sphere/offshore_simulations
+    scouted: "Mesa, salabim, Capytaine"
+    logos: []
+  - title: "Verify / Thesis — crypto-erasure, checked by code"
+    job: "The MSc thesis artefact — feasibility, bounded proof, and a mechanism that keeps, erases and deletes at once."
+    tools: "Z3 · AES-256-GCM · Merkle log · Streamlit · Synthea · pytest"
+    proof: "Z3 bounded check 9/9. Semantics I: 95 violations / 90 of 200 records; Semantics II: 0. 56 checks. Zenodo DOI 10.5281/zenodo.23819274."
+    repo: https://github.com/Astheno-sphere/TRF-thesis
+    scouted: ""
+    logos: [streamlit]
+  - title: "Render / Video / Narrative — pictures last, numbers first"
+    job: "2.5D films on the real map, rendered only after the gates pass."
+    tools: "skia-python · deck.gl (TripsLayer) · Blender (bpy 5.2, low-poly glTF models, ours) · FFmpeg · Remotion · Manim · HyperFrames · GSAP · Matplotlib · Pillow"
+    proof: "Molde morning v4 (whipster PASS), Oslofjord gale v10, ferry-multiplier film. Rule: no colour legend, denotation by naming; numbers from the gated run only."
+    repo: https://github.com/Astheno-sphere/offshore_simulations
+    scouted: ""
+    logos: [blender, ffmpeg]
+  - title: "Agent / MCP / Code — the stitching"
+    job: "Skills and MCP servers that let Claude drive every system, with CI as the shared executor."
+    tools: "Claude Code skills: 11 in computational_Logistics, 9 in offshore_simulations, 17 in NORA · MCP servers (ours): Asthenosphere, AMPL (5 tools), Rhino (244 tools), NORA nbd-mcp (25 tools) · GitHub Actions · Python venvs · Node 24 · git"
+    proof: "NORA PR #24 — circuit breaker + deterministic evals grader, CI green."
+    repo: https://github.com/Astheno-sphere/NORA_BUILD_DAY
+    scouted: "3,047 harvested skill entries + 84 harvested MCP servers in the knowledge-bank — a search library, NOT a stack"
+    logos: [github, docker]
+  - title: "Design / CAD — the Abhinav spine"
+    job: "Computed figures and CAD, not decorated screenshots."
+    tools: "Rhino 8 + rhino3dm (244 tools, verified standalone) · Grasshopper / Hops · Blender 4.2 headless · CadQuery / build123d · OpenFOAM 13 (smoke test) · Abhinav poster system (135 posters reverse-engineered) · anatomy (isometric SVG figures)"
+    proof: "NGHS Arkham rebuild (Inspector 92/100), Documenting Journey v6 portfolio. Limits: live Rhino bridge + Tailscale step still pending; live Grasshopper drive not yet verified."
+    repo: https://github.com/Astheno-sphere/NGHS-
+    scouted: ""
+    logos: [blender]
+also_in_portfolio:
+  - name: norsk-job-hunt-
+    url: https://github.com/Astheno-sphere/norsk-job-hunt-
+    what: "Job-hunt system: warm-first doctrine, one placement identity, CV system in Norwegian"
+  - name: NGHS-
+    url: https://github.com/Astheno-sphere/NGHS-
+    what: "Site for NGHS — Norden Global Handelhus: monochrome, IBM Plex Mono, full-bleed B&W photography"
+  - name: Arshad_Abbasia
+    url: https://github.com/Astheno-sphere/Arshad_Abbasia
+    what: "Earlier profile-README repo (renamed to Astheno-sphere to activate the profile effect)"
+plates:
+  # Round 5: plates[0] is a LOCAL cropped asset (bottom 55% town band,
+  # 1440x990). Binary PNG: it must travel by normal git push from
+  # Arshad's machine, never push_files (text only). NO plate sits in the
+  # hero slot any more — all four plates live in the 2x2 plates table,
+  # in portfolio voice, no builder meta-caption.
+  - alt: "Freight pinch points"
+    url: https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/01-freight-pinch-points.png
+  - alt: "Where the detour goes"
+    url: https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/02-where-the-detour-goes.png
+  - alt: "Five-minute depot"
+    url: https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/03-the-five-minute-depot.png
+  - alt: "Shortest loop, VRP"
+    url: https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/04-the-shortest-loop.png
