@@ -2,71 +2,96 @@
 <title>Arshad Abbasia · Portefølje og verktøy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+::selection{background:#6d1f2c;color:#fbf8f1}
+:focus-visible{outline:2px solid #8a5a00;outline-offset:3px}
 body{font-family:Inter,system-ui,Arial,sans-serif;background:#f4eee4;color:#2b211d;line-height:1.55}
-.wrap{max-width:980px;margin:0 auto;padding:48px 22px 64px}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a5a00}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.05;color:#6d1f2c;margin:10px 0 14px}
-.lead{font-size:19px;color:#4a3d36;max-width:760px}
+.wrap{max-width:920px;margin:0 auto;padding:56px 22px 72px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.04;color:#6d1f2c;letter-spacing:-.01em}
+.lead{font-size:19px;color:#4a3d36;max-width:720px;margin-top:16px}
 a{color:#8a5a00;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
-.tab{font-family:ui-monospace,monospace;font-size:12px;padding:7px 12px;border:1px solid #b8aa9d;border-bottom:none;background:#e9e0d0;color:#6d1f2c}
-.tab.on{background:#fbf8f1;color:#2b211d;font-weight:700}
-.folder{border:1px solid #a08b74;background:#fbf8f1;padding:22px;box-shadow:inset 0 0 0 6px #fbf8f1,inset 0 0 0 7px #d8cbb8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.cell{border:1px solid #b8aa9d;background:#fffdf8;padding:18px;box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 6px #e3d7c4;position:relative}
-.cell:before{content:"";position:absolute;top:-1px;left:16px;width:44px;height:7px;background:#e9e0d0;border:1px solid #b8aa9d;border-bottom:none}
-.cell h3{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8a5a00;font-weight:400;margin-bottom:8px}
-.cell p{color:#3d332e;font-size:15px}
-.cell .tools{display:block;font-family:ui-monospace,monospace;font-size:12.5px;color:#6b5f58;margin-top:10px;line-height:1.6}
-h2{font-size:26px;color:#6d1f2c;margin:42px 0 8px}
-.sub{color:#4a3d36;max-width:760px;margin-bottom:18px}
-.arch{border:1px solid #c9a24a;background:#fdf6ec;padding:18px;text-align:center;box-shadow:inset 0 0 0 5px #fdf6ec,inset 0 0 0 6px #d9c48f;margin:14px 0}
-.arch b{color:#6d1f2c}.arch span{display:block;color:#5a504a;font-size:14px;margin-top:4px}
-.top{background:#6d1f2c;color:#fbf8f1;border-color:#6d1f2c;box-shadow:none;font-weight:700;font-size:18px}
-.invite{border:1px solid #6d1f2c;background:#fffdf8;padding:26px;margin-top:42px;box-shadow:inset 0 0 0 6px #fffdf8,inset 0 0 0 7px #e3d7c4}
-.invite h2{margin-top:0}
-.btn{display:inline-block;margin:14px 10px 0 0;padding:12px 18px;border:1px solid #6d1f2c;background:#6d1f2c;color:#fbf8f1;text-decoration:none}
-.btn.light{background:#fbf8f1;color:#6d1f2c}
-.foot{margin-top:40px;color:#6b5f58;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ledger{margin-top:36px;border-top:2px solid #6d1f2c;border-bottom:1px solid #b8aa9d}
+.ledger div{display:flex;flex-wrap:wrap;gap:8px 28px;padding:12px 2px;border-bottom:1px solid #d8cbb8;font-size:15px}
+.ledger b{font-variant-numeric:tabular-nums;color:#6d1f2c;min-width:150px}
+.route{margin:34px 0 6px;border:1px solid #b8aa9d;background:#fbf8f1;padding:18px 20px 12px}
+.route figcaption{font-size:13.5px;color:#5a504a;margin-top:8px}
+h2{font-size:27px;color:#6d1f2c;margin:48px 0 6px}
+.sub{color:#4a3d36;max-width:720px}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a5a00;padding:10px 12px 10px 0;border-bottom:2px solid #6d1f2c}
+td{padding:16px 12px 16px 0;border-bottom:1px solid #d8cbb8;vertical-align:top;color:#3d332e}
+td:first-child{font-weight:700;color:#2b211d;min-width:170px}
+td .tools{display:block;font-size:13px;color:#6b5f58;margin-top:5px}
+.flow{margin-top:22px;border:1px solid #b8aa9d;background:#fbf8f1;padding:22px}
+.flow .top{background:#6d1f2c;color:#fbf8f1;text-align:center;padding:12px;font-weight:700}
+.flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:14px}
+.flow .node{border:1px solid #c9bba6;padding:13px 15px;margin:-.5px;background:#fffdf8;font-size:14.5px;color:#3d332e}
+.flow .node b{display:block;color:#2b211d}
+.flow .kernel{border:1px solid #c9a24a;background:#fdf6ec;text-align:center;padding:14px;margin-top:14px;color:#5a504a;font-size:14.5px}
+.flow .kernel b{color:#6d1f2c;display:block;font-size:16px}
+.invite{margin-top:48px;border-top:2px solid #6d1f2c;padding-top:26px}
+.btn{display:inline-block;margin:16px 10px 0 0;padding:12px 18px;border:1px solid #6d1f2c;background:#6d1f2c;color:#fbf8f1;text-decoration:none}
+.btn.light{background:transparent;color:#6d1f2c}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid #b8aa9d;color:#6b5f58;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){td:first-child{min-width:120px}.ledger b{min-width:110px}}
 </style></head><body><main class="wrap">
-<div class="kicker">Portefølje og verktøy · Arshad Akhtar Abbasia · Norge</div>
 <h1>Arbeidet bak CV-en,<br>åpent for etterprøving.</h1>
-<p class="lead">Maskiningeniør og logistikk og innkjøpskoordinator som også kan modellere. Her er systemene jeg har bygget, hva hvert av dem gjør for en virksomhet, og hvor du klikker for å se beviset. Ingen tall uten kilde. Syntetiske data er merket syntetiske.</p>
+<p class="lead">Arshad Akhtar Abbasia, maskiningeniør og logistikk og innkjøpskoordinator som også kan modellere. Systemene under er bygget på virkelige norske data. Ingen tall uten kilde, og syntetiske data er merket syntetiske.</p>
 
-<div class="tabs"><div class="tab">01 · drift</div><div class="tab">02 · analyse</div><div class="tab on">03 · systemer</div><div class="tab">04 · dokumentert arbeid</div></div>
-<section class="folder">
-<div class="grid">
-<article class="cell"><h3>NORA · beslutningsmotor</h3><p>Presentert i Oslo 16. desember 2026 for Statens vegvesen og Solenergi FUSen. Salting og strøing, effektivitet og svinn, regnet på åpne norske data med porter som nekter dårlige tall.</p><span class="tools">NVDB · Entur · AIS · Frost · Kartverket · MCP · pytest</span><p style="margin-top:10px"><a href="https://github.com/Astheno-sphere/NORA_BUILD_DAY">Se koden ↗</a></p></article>
-<article class="cell"><h3>Computational Logistics</h3><p>By og region som nettverk. Ruter, depotvalg og scenarier på virkelig veinett og fergetabeller. I Molde når ett depot 79 prosent av 9 178 bygninger på fem minutter.</p><span class="tools">QGIS · OSMnx · GeoPandas · OR-Tools · PyVRP · AMPL</span><p style="margin-top:10px"><a href="https://github.com/Astheno-sphere/computational_Logistics">Se koden ↗</a></p></article>
-<article class="cell"><h3>Offshore Simulations</h3><p>Forskningsartikler reprodusert på virkelig norsk kyst før noen figur lages. Helikopter, ferge og offshorebase med vær, AIS og GIS i samme modell.</p><span class="tools">SimPy · EMA · MATSim · Blender · CesiumJS · deck.gl</span><p style="margin-top:10px"><a href="https://github.com/Astheno-sphere/offshore_simulations">Se koden ↗</a></p></article>
-<article class="cell"><h3>Masteroppgave · TRF</h3><p>Verifiserbar sletting for regulerte dataflyter mellom Norge og EU. Formelt kontrollert, åpen kode og demo, presentert på NORS 2025.</p><span class="tools">Z3 · Python · Streamlit · DOI 10.5281/zenodo.23819274</span><p style="margin-top:10px"><a href="https://github.com/Astheno-sphere/TRF-thesis">Se koden ↗</a></p></article>
-<article class="cell"><h3>3D tvilling og visualisering</h3><p>CesiumJS tvilling av Molde med 7 530 veikanter og tidsscrubber, deck.gl og MapLibre lag over, S-92 helikopter bygget i Blender med mål fra kilden.</p><span class="tools">CesiumJS · deck.gl · MapLibre · QGIS · DuckDB · Blender · Rhino</span><p style="margin-top:10px"><a href="https://github.com/Astheno-sphere/NORA_BUILD_DAY">Se arbeidet ↗</a></p></article>
-<article class="cell"><h3>Flere systemer</h3><p>Birdye ephemeris motor med sannhetssjekker, NGHS nettside, START Molde partneroperasjon. Samme arbeidsmåte i alt: planlegg, regn, kontroller, dokumenter.</p><span class="tools">Python · R · DuckDB · GitHub Actions · MCP</span><p style="margin-top:10px"><a href="https://github.com/Astheno-sphere">Alle repoer ↗</a></p></article>
+<div class="ledger" aria-label="Nøkkeltall">
+<div><b>79 % av 9 178</b><span>bygninger i Molde nådd på fem minutter fra ett depot</span></div>
+<div><b>48 mot 137 min</b><span>optimert rute mot opprinnelig rekkefølge</span></div>
+<div><b>16. des. 2026</b><span>modeller presentert for Statens vegvesen og Solenergi FUSen i Oslo</span></div>
+<div><b>7 530 veikanter</b><span>i CesiumJS tvillingen av Molde, med tidsscrubber</span></div>
 </div>
 
-<h2>Arkitekturen, kort</h2>
+<figure class="route">
+<svg viewBox="0 0 860 150" width="100%" role="img" aria-label="Fergeledd 33 Molde til Furneset, 11,5 kilometer, rundt 33 minutter">
+<path d="M20,118 C180,96 300,128 430,86 C560,44 700,58 840,34" fill="none" stroke="#b8aa9d" stroke-width="1.5"/>
+<path d="M20,118 C180,96 300,128 430,86 C560,44 700,58 840,34" fill="none" stroke="#8a5a00" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="20" cy="118" r="5" fill="#6d1f2c"/><circle cx="840" cy="34" r="5" fill="#6d1f2c"/>
+<text x="20" y="142" font-size="14" fill="#2b211d" font-weight="700">Molde ferjekai</text>
+<text x="730" y="22" font-size="14" fill="#2b211d" font-weight="700">Furneset ferjekai</text>
+<text x="372" y="62" font-size="13" fill="#5a504a">ledd 33 · 11,5 km · ca. 33 min</text>
+</svg>
+<figcaption>En ferge er ikke en linje på et kart. Den er en tabell, et vær og en kø av biler som skal rekke noe. Modellene mine regner på den virkeligheten.</figcaption>
+</figure>
+
+<h2>Systemene</h2>
+<p class="sub">Hvert system svarer på en arbeidsoppgave en virksomhet faktisk har. Verktøyene står under, som bevis, ikke som pynt.</p>
+<table>
+<tr><th>System</th><th>Hva det gjør</th><th>Bevis</th></tr>
+<tr><td>NORA beslutningsmotor</td><td>Salting og strøing for Statens vegvesen, effektivitet og svinn for Solenergi FUSen. Porter nekter dårlige tall før de når en beslutning.<span class="tools">NVDB · Entur · AIS · Frost · Kartverket · MCP · pytest</span></td><td><a href="https://github.com/Astheno-sphere/NORA_BUILD_DAY">Kode ↗</a></td></tr>
+<tr><td>Computational Logistics</td><td>Ruter, depotvalg og scenarier på virkelig veinett, kyst og fergetabeller.<span class="tools">QGIS · OSMnx · GeoPandas · OR-Tools · PyVRP · AMPL · Pyomo/HiGHS</span></td><td><a href="https://github.com/Astheno-sphere/computational_Logistics">Kode ↗</a></td></tr>
+<tr><td>Offshore Simulations</td><td>Forskningsartikler reprodusert på virkelig norsk kyst før noen figur lages. Helikopter, ferge og offshorebase i samme modell.<span class="tools">SimPy · EMA Workbench · MATSim · Blender · CesiumJS · deck.gl</span></td><td><a href="https://github.com/Astheno-sphere/offshore_simulations">Kode ↗</a></td></tr>
+<tr><td>Masteroppgave TRF</td><td>Verifiserbar sletting for regulerte dataflyter mellom Norge og EU. Formelt kontrollert, presentert på NORS 2025.<span class="tools">Z3 · Python · Streamlit · DOI 10.5281/zenodo.23819274</span></td><td><a href="https://github.com/Astheno-sphere/TRF-thesis">Kode ↗</a></td></tr>
+<tr><td>3D tvilling og kart</td><td>CesiumJS tvilling med tidsscrubber, deck.gl og MapLibre lag, QGIS som arbeidsbenk, S-92 helikopter i Blender med mål fra kilden.<span class="tools">CesiumJS · deck.gl · MapLibre · QGIS · DuckDB · Blender · Rhino/Grasshopper</span></td><td><a href="https://github.com/Astheno-sphere/NORA_BUILD_DAY">Arbeid ↗</a></td></tr>
+<tr><td>Flere systemer</td><td>Birdye ephemeris motor med sannhetssjekker, NGHS nettside, START Molde partneroperasjon. Samme arbeidsmåte i alt.<span class="tools">Python · R · DuckDB · GitHub Actions · MCP</span></td><td><a href="https://github.com/Astheno-sphere">Alle repoer ↗</a></td></tr>
+</table>
+
+<h2>Arkitekturen</h2>
 <p class="sub">GPT sin arkitektur for NORA, bygget trinn for trinn. Ett vitenskapelig protokoll, flere spesialmotorer.</p>
-<div class="arch top">NORA · orkestrering og beslutningsintelligens</div>
-<div class="grid">
-<article class="cell"><h3>Planlegger</h3><p>Hypoteser og eksperimenter.</p></article>
-<article class="cell"><h3>RAVEN</h3><p>Uavhengig kritikk og bevisverifisering.</p></article>
-<article class="cell"><h3>Kunnskapsmotor</h3><p>Modeller, observasjoner og minne.</p></article>
+<div class="flow">
+<div class="top">NORA · orkestrering og beslutningsintelligens</div>
+<div class="row">
+<div class="node"><b>Planlegger</b>hypoteser og eksperimenter</div>
+<div class="node"><b>RAVEN</b>uavhengig kritikk og bevisverifisering</div>
+<div class="node"><b>Kunnskapsmotor</b>modeller, observasjoner og minne</div>
 </div>
-<div class="arch"><b>Delt vitenskapelig kjerne</b><span>typede kontrakter · proveniens · tid og tilstand · eksperimenter · validering · usikkerhet</span></div>
-<div class="grid">
-<article class="cell"><h3>Logistikkmotor</h3><p>Nettverk, ruting, atferd, planlegging.</p></article>
-<article class="cell"><h3>Offshoremotor</h3><p>Maritim drift, vær, fysikk, film.</p></article>
-<article class="cell"><h3>Romlig motor</h3><p>OSM, GIS og terreng. QGIS, CesiumJS, deck.gl, MapLibre.</p></article>
+<div class="kernel"><b>Delt vitenskapelig kjerne</b>typede kontrakter · proveniens · tid og tilstand · eksperimenter · validering · usikkerhet</div>
+<div class="row">
+<div class="node"><b>Logistikkmotor</b>nettverk, ruting, atferd, planlegging</div>
+<div class="node"><b>Offshoremotor</b>maritim drift, vær, fysikk, film</div>
+<div class="node"><b>Romlig motor</b>OSM, GIS og terreng. QGIS, CesiumJS, deck.gl, MapLibre</div>
 </div>
-<div class="arch"><b>Kapabilitetsport og bevis</b><span>MCP og API mot Rhino, Grasshopper, AMPL, Blender, QGIS og åpne løsere. Hvert verktøy har status fra oppdaget til validert. DuckDB og artefakter i dag, PostGIS er neste steg.</span></div>
-</section>
+<div class="kernel"><b>Kapabilitetsport og bevis</b>MCP og API mot Rhino, Grasshopper, AMPL, Blender, QGIS og åpne løsere. Hvert verktøy har status fra oppdaget til validert. DuckDB og artefakter i dag, PostGIS er neste steg, ikke påstått.</div>
+</div>
 
 <section class="invite">
 <h2>Se det dokumenterte arbeidet</h2>
-<p>CV-en er én side. Arbeidet bak den er dokumentert i en PDF på ti sider: verkstedet i Mumbai, leveransene hos STARZZ, Molde regnet ut, bordet i Oslo, arkitekturen og hva jeg ikke påstår. Den følger som vedlegg til søknaden. Be om den, eller les systemene over først og still meg spørsmål om tallene.</p>
+<p class="sub">CV-en er én side. Arbeidet bak den er dokumentert i en PDF på ti sider: verkstedet i Mumbai, leveransene hos STARZZ, Molde regnet ut, bordet i Oslo, arkitekturen og hva jeg ikke påstår. Den følger som vedlegg til søknaden. Be om den her, eller les systemene over og still meg spørsmål om tallene.</p>
 <a class="btn" href="mailto:arshad.a.abbasia@himolde.no?subject=Portef%C3%B8lje%20PDF%20og%20CV">Be om portefølje PDF ↗</a>
 <a class="btn light" href="https://github.com/Astheno-sphere">Åpen kode på GitHub ↗</a>
 </section>
 
-<div class="foot"><span>Arshad Akhtar Abbasia · +47 967 30 290</span><span>Førerkort klasse B fra India, kjøretimer i Norge for konvertering</span></div>
+<div class="foot"><span>Arshad Akhtar Abbasia · +47 967 30 290 · arshad.a.abbasia@himolde.no</span><span>Førerkort klasse B fra India, kjøretimer i Norge for konvertering</span></div>
 </main></body></html>
