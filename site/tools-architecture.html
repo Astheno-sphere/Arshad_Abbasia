@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools Architecture — Arshad Abbasia</title><meta name="description" content="Mechanical design, logistics modelling and frontier automation tools tied to projects, dates and GitHub proof.">
+<style>
+:root{--ink:#111;--paper:#fff;--mut:#555;--line:#111}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+::selection{background:#111;color:#fff}:focus-visible{outline:3px solid #111;outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#111}::-webkit-scrollbar-track{background:#eee}
+main{max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:clamp(38px,7vw,76px);line-height:.95;letter-spacing:-.03em;margin:0 0 16px;text-transform:uppercase}
+.lede{font-size:20px;max-width:760px}a{color:#111;font-weight:700;text-underline-offset:3px}
+.flow{display:flex;flex-wrap:wrap;gap:0;margin:36px 0;border:2px solid #111;position:relative;overflow:hidden}
+.flow span{flex:1 1 140px;padding:16px;border-right:1px solid #111;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.flow span:last-child{border-right:0}
+.pulse{position:absolute;top:0;bottom:0;width:90px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.14),transparent);animation:sweep 4.5s linear infinite}
+@keyframes sweep{from{left:-100px}to{left:110%}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;display:none}}
+h2{font-size:28px;margin:44px 0 14px;border-bottom:3px solid #111;padding-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid #111;padding:10px;text-align:left;vertical-align:top}th{background:#111;color:#fff}
+tr{transition:background .2s}tbody tr:hover{background:#f2f2f2}
+.uml,.db{border:2px solid #111;padding:20px;overflow:auto}
+.db{font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre}
+.seq li{margin:10px 0}footer{margin-top:56px;border-top:2px solid #111;padding-top:16px;color:var(--mut)}
+@media(max-width:700px){table{font-size:13px}th,td{padding:7px}.flow span{flex-basis:45%}}
+</style></head><body><main>
+<h1>Tools as one system</h1>
+<p class="lede">Arshad Abbasia. Mechanical design, logistics modelling, frontier automation. Every tool tied to a project, a date and proof. Open the portfolio for workshop photographs, certificates and competitions behind the legacy tools.</p>
+<div class="flow" aria-label="Understand Decide Design Test Automate Deliver"><div class="pulse"></div><span>Understand</span><span>Decide</span><span>Design</span><span>Test</span><span>Automate</span><span>Deliver</span></div>
+<h2>UML component architecture</h2><div class="uml">
+<p><b>Understand</b> QGIS, OSMnx, GeoPandas, NVDB, Trafikkdata, MET, AIS, Entur GTFS.</p>
+<p><b>Decide</b> Python, OR-Tools, PyVRP, AMPL, Pyomo, HiGHS, SimPy, EMA, MATSim.</p>
+<p><b>Design</b> SolidWorks, AutoCAD, ANSYS, Rhino, Grasshopper, CadQuery, Onshape FeatureScript workflow.</p>
+<p><b>Test</b> Blender, CesiumJS, deck.gl, NDT, metrology, FEM, pytest, Z3, Pandera.</p>
+<p><b>Automate</b> MCP generate_cad, GitHub Actions, provenance, warehouse library.</p>
+<p><b>Deliver</b> Drawings, BOM, STEP, decision plate, released product. Field issue returns to Understand as root-cause data.</p></div>
+<h2>Sequence: problem to released robot part</h2><ol class="seq">
+<li>Warehouse pain quantified: flow, queue, cycle.</li><li>Requirement becomes parametric Rhino, Grasshopper or CadQuery variant.</li>
+<li>SolidWorks and ANSYS dimensioning, DFM and DFA, drawings, BOM.</li><li>Blender and Cesium twin test, metrology, gates.</li>
+<li>MCP workflow exports STEP, re-reads solids, tests pass, release.</li></ol>
+<h2>Database schema</h2><div class="db">PROJECT(id PK, name, repo_url, year, status)
+TOOL(id PK, name, family, status)
+PROJECT_TOOL(project_id FK, tool_id FK, proof, metric)
+RUN(id PK, project_id FK, inputs, assumptions, result, gate)
+ARTIFACT(id PK, run_id FK, kind, path)
+DECISION(id PK, run_id FK, choice, uncertainty, reviewer)</div>
+<h2>Tool, project, when, proof</h2><table><tr><th>Tool</th><th>Project</th><th>When</th><th>Proof</th></tr><tr><td><b>SolidWorks / AutoCAD</b></td><td>Workshop products, STARZZ gear, production drawings</td><td>2011-2024</td><td>Portfolio</td></tr><tr><td><b>ANSYS / FEM</b></td><td>Bachelor FEA, dimensioning</td><td>2016-2017</td><td>Portfolio</td></tr><tr><td><b>Rhino / Grasshopper</b></td><td>Warehouse robot variants, data trees</td><td>2025-2026</td><td><a href=https://github.com/Astheno-sphere/warehouse-management-research>GitHub ↗</a></td></tr><tr><td><b>CadQuery / STEP</b></td><td>36-part case picker, 36 solids re-read</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/warehouse-management-research>GitHub ↗</a></td></tr><tr><td><b>Blender</b></td><td>S-92 helicopter, robot render</td><td>2025-2026</td><td><a href=https://github.com/Astheno-sphere/warehouse-management-research>GitHub ↗</a></td></tr><tr><td><b>Onshape FeatureScript</b></td><td>Generated workflow in warehouse repo</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/warehouse-management-research>GitHub ↗</a></td></tr><tr><td><b>QGIS / OSMnx / GeoPandas</b></td><td>Molde pinch points, Oslo sentrum</td><td>2024-2026</td><td><a href=https://github.com/Astheno-sphere/computational_Logistics>GitHub ↗</a></td></tr><tr><td><b>Python / OR-Tools / PyVRP</b></td><td>Routing, depot, loop optimisation</td><td>2024-2026</td><td><a href=https://github.com/Astheno-sphere/computational_Logistics>GitHub ↗</a></td></tr><tr><td><b>AMPL / Pyomo / HiGHS</b></td><td>Robust logistics models</td><td>2024-2026</td><td><a href=https://github.com/Astheno-sphere/computational_Logistics>GitHub ↗</a></td></tr><tr><td><b>SimPy / EMA Workbench</b></td><td>Simulation under uncertainty</td><td>2025-2026</td><td><a href=https://github.com/Astheno-sphere/computational_Logistics>GitHub ↗</a></td></tr><tr><td><b>MATSim / Biogeme</b></td><td>Agent transport, choice models</td><td>2025-2026</td><td><a href=https://github.com/Astheno-sphere/computational_Logistics>GitHub ↗</a></td></tr><tr><td><b>NVDB / Trafikkdata / MET Frost</b></td><td>Vegvesen Oslo live ranking</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/NORA_BUILD_DAY>GitHub ↗</a></td></tr><tr><td><b>BarentsWatch AIS / Entur GTFS</b></td><td>Maritime and transit live data</td><td>2025-2026</td><td><a href=https://github.com/Astheno-sphere/offshore_simulations>GitHub ↗</a></td></tr><tr><td><b>CesiumJS / deck.gl / MapLibre</b></td><td>Molde twin, Oslo layers, route transient</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/NORA_BUILD_DAY>GitHub ↗</a></td></tr><tr><td><b>DuckDB / Pandera / pytest / Z3</b></td><td>Gates, provenance, thesis checks</td><td>2025-2026</td><td><a href=https://github.com/Astheno-sphere/TRF-thesis>GitHub ↗</a></td></tr><tr><td><b>MCP / GitHub Actions</b></td><td>Frontier design automation, CI gates</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/warehouse-management-research>GitHub ↗</a></td></tr><tr><td><b>Streamlit</b></td><td>Thesis demo, decision plates</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/TRF-thesis>GitHub ↗</a></td></tr><tr><td><b>OpenWMS / ROS2 / MoveIt2 / FreeCAD</b></td><td>Warehouse library mapped systems</td><td>2026</td><td><a href=https://github.com/Astheno-sphere/warehouse-management-research>GitHub ↗</a></td></tr></table>
+<p>Logistics proof: <a href="https://github.com/Astheno-sphere/offshore_simulations">offshore_simulations ↗</a> and <a href="https://github.com/Astheno-sphere/computational_Logistics">computational_Logistics ↗</a> for supply-chain design. Warehouse automation: <a href="https://github.com/Astheno-sphere/warehouse-management-research">warehouse-management-research ↗</a>.</p>
+<footer>Arshad Abbasia · Molde, Norway · <a href="./index.html">Portfolio and tools</a> · <a href="https://github.com/Astheno-sphere">GitHub ↗</a></footer>
+</main></body></html>
