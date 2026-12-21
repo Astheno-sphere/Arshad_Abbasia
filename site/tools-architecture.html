@@ -109,7 +109,100 @@
       .architecture{padding:20px 14px}.worker{min-height:148px}.tool-row{grid-template-columns:1fr;gap:7px}.tool-proof{grid-column:auto}
       .footer .shell{display:block}.footer-links{margin-top:24px}
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worker{transition:none}}
+
+    /* v3 additions: nav, accents, plates, cross-links */
+    nav a{white-space:nowrap;transition:color .18s}
+    nav a:focus-visible,.repo a:focus-visible,.plate:focus-visible,.tool-row:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .worker{--card:var(--accent);position:relative}
+    .worker::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,transparent,var(--card),transparent);opacity:.55;transition:opacity .25s}
+    .worker[data-group="mechanical"]{--card:#c7a47f}.worker[data-group="warehouse"]{--card:#b7c5b0}
+    .worker[data-group="operations"]{--card:#9fb4c7}.worker[data-group="simulation"]{--card:#c2a3b8}
+    .worker[data-group="visual"]{--card:#d0b490}.worker[data-group="integrity"]{--card:#a8bfb2}
+    .worker .icon{color:var(--card)}
+    .worker:hover::before,.worker:focus-visible::before{opacity:1}
+    .worker:focus-visible{outline:2px solid var(--card);outline-offset:3px;border-color:var(--card)}
+    .worker:active{transform:translateY(0) scale(.995)}
+    .worker.active{border-color:var(--card);box-shadow:inset 0 0 0 1px var(--card),0 0 0 1px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35)}
+    .worker.active .worker-state{color:var(--card)}
+    .worker.active::before{opacity:1;animation:cardpulse 2.6s ease-in-out infinite}
+    @keyframes cardpulse{0%,100%{opacity:.55}50%{opacity:1}}
+    .down{animation:downfade 2.6s ease-in-out infinite}
+    @keyframes downfade{0%,100%{opacity:.45}50%{opacity:1}}
+    .plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+    .plate{position:relative;display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0a;aspect-ratio:16/8}
+    .plate a{display:block;height:100%}
+    .plate img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.55) sepia(.18) contrast(1.05) brightness(.88);transition:filter .35s,transform .35s}
+    .plate:hover img,.plate:focus-visible img{filter:grayscale(.1) sepia(.05) contrast(1.02) brightness(1);transform:scale(1.03)}
+    .plate figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 10px;font-size:.78rem;letter-spacing:.04em;color:#e8e6e1;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+    .plate figcaption b{display:block;font-size:.86rem;letter-spacing:-.01em}
+    .clear-filters{border-color:#555;color:var(--text)}
+    .clear-filters:hover,.clear-filters:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+    .result-count{color:var(--quiet);font-size:.82rem;margin:0 0 10px}
+    a.tool-row{transition:background .18s,border-color .18s;animation:rowin .3s ease both}
+    @keyframes rowin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    a.tool-row:hover,a.tool-row:focus-visible{background:#0b0b0b}
+    a.tool-row:hover .tool-name{color:var(--accent)}
+    .tool-proof .go{color:var(--accent);white-space:nowrap}
+    .repo{transition:border-color .18s,transform .18s}
+    .repo:hover{transform:translateY(-2px)}
+    .repo .repo-links{margin-top:auto;padding-top:26px;display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem}
+    .repo .repo-links a,.repo .repo-links button{color:#d7d4cd;border:0;border-bottom:1px solid #555;background:none;padding:0;cursor:pointer;font:inherit}
+    .repo .repo-links a:hover,.repo .repo-links button:hover{color:var(--accent);border-color:var(--accent)}
+    .repo .repo-links button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .graph-line{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--quiet);font-size:.84rem;margin:0 0 26px}
+    .graph-line a{color:#c8c6c1;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:#0a0a0a;transition:border-color .18s,color .18s}
+    .graph-line a:hover,.graph-line a:focus-visible{border-color:var(--accent);color:var(--text);outline:none}
+    @media(max-width:850px){.site-head .shell{height:auto;flex-wrap:wrap;padding:12px 0 10px;row-gap:8px}nav{display:flex;overflow-x:auto;gap:16px;width:100%;order:3;padding-bottom:2px;scrollbar-width:none}.brand{font-size:.95rem}.plates{grid-template-columns:1fr}.plate{aspect-ratio:16/7}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worker,.plate img,a.tool-row{transition:none;animation:none}.worker.active::before,.down{animation:none}}
+
+    /* v3 fix: larger click targets, responsiveness. GPT identity untouched. */
+    html,body{overflow-x:hidden}
+    nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;border-radius:8px}
+    nav a:hover{background:#111}
+    nav a:active,.filter:active,.graph-line a:active{transform:scale(.97)}
+    .brand{min-height:44px;padding:6px 4px;border-radius:10px}
+    .filter,.chip{min-height:40px;padding:10px 15px}
+    .search{min-height:52px;font-size:1rem}
+    .graph-line a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px}
+    a.tool-row{padding:22px 14px;margin:0 -14px;border-radius:12px;cursor:pointer}
+    a.tool-row:active{background:#101010;transform:scale(.998)}
+    a.tool-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+    .repo .repo-links a,.repo .repo-links button{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px}
+    .repo h3{overflow-wrap:anywhere}
+    .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 2px}
+    @media(max-width:1024px){
+      .hero{padding:72px 0 44px}.hero-grid{gap:36px}
+      .repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      section{padding:64px 0}
+    }
+    @media(max-width:850px){
+      nav{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+      nav a{scroll-snap-align:start;padding:8px 10px;background:#0b0b0b;border:1px solid var(--line)}
+      .tool-controls{gap:14px}
+      a.tool-row{margin:0;padding:20px 12px}
+      .plates{gap:10px}
+    }
+    @media(max-width:600px){
+      body{font-size:15px}
+      h1{font-size:clamp(2.35rem,11vw,3.2rem)}
+      .hero{padding:48px 0 36px}
+      section{padding:48px 0}
+      .section-head{gap:18px;margin-bottom:24px}
+      .section-head h2{font-size:clamp(1.9rem,9vw,2.6rem)}
+      .workers{gap:10px}.worker{padding:16px;min-height:132px}
+      .filters{gap:6px}.filter{padding:9px 12px}
+      .repo{padding:18px;min-height:0}
+      .principle{padding:48px 0}
+      .truth-line{gap:8px 16px}
+      .status{white-space:normal}
+    }
+    @media(max-width:420px){
+      .shell{width:min(calc(100% - 20px),var(--max))}
+      .brand{font-size:.88rem;gap:8px}
+      .architecture{padding:16px 10px;border-radius:16px}
+      .graph-line{gap:6px}.graph-line a{padding:8px 12px}
+      .plate{aspect-ratio:16/9}
+    }
   </style>
 </head>
 <body>
@@ -122,10 +215,13 @@
         Arshad Engineering Systems
       </a>
       <nav aria-label="Primary navigation">
+        <a href="index.html">Portfolio</a>
         <a href="#architecture">Architecture</a>
         <a href="#evidence">Evidence</a>
         <a href="#repositories">Repositories</a>
-        <a href="#principle">Method</a>
+        <a href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer">Warehouse</a>
+        <a href="mailto:arshad.a.abbasia@himolde.no?subject=CV%20request">CV</a>
+        <a href="mailto:arshad.a.abbasia@himolde.no">Contact</a>
       </nav>
     </div>
   </header>
@@ -136,7 +232,7 @@
         <div>
           <div class="eyebrow">Mechanical product development · systems thinking</div>
           <h1>The machine and the system it must survive.</h1>
-          <p class="lede">A traceable architecture connecting mechanical design, warehouse requirements, operational intelligence, simulation and research evidence—without presenting catalogued tools as personal experience.</p>
+          <p class="lede">A traceable architecture connecting mechanical design, warehouse requirements, operational intelligence, simulation and research evidence, without presenting catalogued tools as personal experience.</p>
         </div>
         <aside class="hero-note">
           <strong>How to read this page</strong>
@@ -149,6 +245,11 @@
         <span>Generated is not native-run</span>
         <span>Reference is not experience</span>
       </div>
+      <div class="plates" aria-label="Portfolio plates from computational_Logistics">
+        <figure class="plate" style="margin:0"><a href="https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates" target="_blank" rel="noreferrer" aria-label="Freight pinch points plate in computational_Logistics"><img src="https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/01-freight-pinch-points.png" alt="Molde freight pinch points plate" loading="lazy"><figcaption><b>Freight pinch points</b>operational intelligence · computational_Logistics ↗</figcaption></a></figure>
+        <figure class="plate" style="margin:0"><a href="https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates" target="_blank" rel="noreferrer" aria-label="Five-minute depot plate in computational_Logistics"><img src="https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/03-the-five-minute-depot.png" alt="Molde five-minute depot reach plate" loading="lazy"><figcaption><b>The five-minute depot</b>warehouse conditions · computational_Logistics ↗</figcaption></a></figure>
+        <figure class="plate" style="margin:0"><a href="https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates" target="_blank" rel="noreferrer" aria-label="Shortest loop plate in computational_Logistics"><img src="https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/04-the-shortest-loop.png" alt="Molde shortest loop routing plate" loading="lazy"><figcaption><b>The shortest loop</b>optimisation &amp; simulation · computational_Logistics ↗</figcaption></a></figure>
+      </div>
     </div>
 
     <section id="architecture" class="shell" aria-labelledby="architecture-title">
@@ -160,7 +261,7 @@
         </div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="workers" id="workers">
-          <button class="worker" data-group="mechanical" type="button">
+          <button class="worker" data-group="mechanical" type="button" aria-pressed="false" aria-label="Filter evidence: mechanical">
             <div class="worker-top">
               <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 4 1.2 2.2 2.8-.1 1.1-2.2 2.4 1.4-.9 2.4 1.5 2.4 2.5.1v2.8l-2.5.1-1.5 2.4.9 2.4-2.4 1.4-1.1-2.2-2.8-.1L8 20l-2.4-1.4.9-2.4L5 13.8l-2.5-.1v-2.8l2.5-.1 1.5-2.4-.9-2.4L8 4Z" stroke="currentColor" stroke-width="1.35"/><circle cx="10.6" cy="12" r="2.7" stroke="currentColor" stroke-width="1.35"/></svg>
               <span class="worker-state">mixed evidence</span>
@@ -169,7 +270,7 @@
             <p>SolidWorks · AutoCAD · Rhino · CadQuery · neutral CAD</p>
             <small>work evidence, tested geometry and generated adapters kept separate</small>
           </button>
-          <button class="worker" data-group="warehouse" type="button">
+          <button class="worker" data-group="warehouse" type="button" aria-pressed="false" aria-label="Filter evidence: warehouse">
             <div class="worker-top">
               <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 9 9-5 9 5v10H3V9Z" stroke="currentColor" stroke-width="1.35"/><path d="M7 19v-6h10v6M8 10h.01M12 10h.01M16 10h.01" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
               <span class="worker-state">design study</span>
@@ -178,7 +279,7 @@
             <p>payload · reach · stability · grip · serviceability</p>
             <small>operational constraints translated into mechanical requirements</small>
           </button>
-          <button class="worker" data-group="operations" type="button">
+          <button class="worker" data-group="operations" type="button" aria-pressed="false" aria-label="Filter evidence: operations">
             <div class="worker-top">
               <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2" stroke="currentColor" stroke-width="1.35"/><circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="1.35"/><circle cx="18" cy="18" r="2" stroke="currentColor" stroke-width="1.35"/><path d="m8 11 8-4M8 13l8 4" stroke="currentColor" stroke-width="1.35"/></svg>
               <span class="worker-state">tested models</span>
@@ -187,7 +288,7 @@
             <p>networks · behaviour · routing · uncertainty · geospatial</p>
             <small>computational_Logistics connects system demand to product requirements</small>
           </button>
-          <button class="worker" data-group="simulation" type="button">
+          <button class="worker" data-group="simulation" type="button" aria-pressed="false" aria-label="Filter evidence: simulation">
             <div class="worker-top">
               <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6M4 18h16M7 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.35"/><path d="M15 6h3v3" stroke="currentColor" stroke-width="1.35"/></svg>
               <span class="worker-state">tested + wired</span>
@@ -196,7 +297,7 @@
             <p>HiGHS · Pyomo · OR-Tools · PyVRP · SimPy</p>
             <small>exact, heuristic and scenario methods with explicit boundaries</small>
           </button>
-          <button class="worker" data-group="visual" type="button">
+          <button class="worker" data-group="visual" type="button" aria-pressed="false" aria-label="Filter evidence: visual">
             <div class="worker-top">
               <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4V5Z" stroke="currentColor" stroke-width="1.35"/><path d="m6.5 16 4-4 2.5 2.5 2-2 2.5 3.5M15.8 9a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z" stroke="currentColor" stroke-width="1.35"/></svg>
               <span class="worker-state">tested outputs</span>
@@ -205,7 +306,7 @@
             <p>Blender · deck.gl · Skia · maps · architecture diagrams</p>
             <small>visuals communicate model results without upgrading their evidence</small>
           </button>
-          <button class="worker" data-group="integrity" type="button">
+          <button class="worker" data-group="integrity" type="button" aria-pressed="false" aria-label="Filter evidence: integrity">
             <div class="worker-top">
               <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 2.9 8.1 7 10 4.1-1.9 7-5.3 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.35"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.35"/></svg>
               <span class="worker-state">evidence gates</span>
@@ -242,7 +343,7 @@
       </div>
       <div class="tool-controls">
         <label>
-          <span class="eyebrow" style="display:block;margin-bottom:8px">Search evidence</span>
+          <span class="eyebrow" style="display:block;margin-bottom:8px">Search evidence, tool, repo or status</span>
           <input id="search" class="search" type="search" placeholder="Search tool, system, repository or status" autocomplete="off">
         </label>
         <div>
@@ -254,10 +355,12 @@
             <button class="filter" data-filter="wired" type="button">Wired</button>
             <button class="filter" data-filter="generated" type="button">Generated</button>
             <button class="filter" data-filter="scouted" type="button">Scouted/reference</button>
+            <button class="filter clear-filters" id="clear-filters" type="button">Clear filters ✕</button>
           </div>
         </div>
       </div>
-      <div class="evidence-list" id="tool-list" aria-live="polite"></div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="evidence-list" id="tool-list"></div>
       <div class="empty" id="empty">No evidence rows match this view.</div>
     </section>
 
@@ -269,18 +372,26 @@
         </div>
         <p>Repositories remain independent systems connected by claims, evidence, geometry, model and visual contracts. The portfolio does not pretend they form one production platform.</p>
       </div>
+      <p class="graph-line" aria-label="How the systems connect">
+        <a href="#architecture">Identity &amp; Evidence Control Plane</a><span aria-hidden="true">→</span>
+        <a href="#architecture">six systems</a><span aria-hidden="true">→</span>
+        <a href="#evidence">evidence ledger</a><span aria-hidden="true">→</span>
+        <a href="#repositories">repositories</a><span aria-hidden="true">→</span>
+        <a href="index.html">portfolio</a><span aria-hidden="true">·</span>
+        <a href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer">warehouse case</a>
+      </p>
       <div class="repo-grid">
-        <a class="repo" href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>Warehouse requirements, engineering checks, case-picker concept and CAD adapters.</p><span>Mechanical product layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/computational_Logistics" target="_blank" rel="noreferrer"><span class="num">02 · CORE ENGINE</span><h3>computational_Logistics</h3><p>Behaviour, networks, optimisation, uncertainty and real Norwegian geospatial narratives.</p><span>Operational-intelligence layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/NORA_BUILD_DAY" target="_blank" rel="noreferrer"><span class="num">03 · CONTROL</span><h3>NORA_BUILD_DAY</h3><p>Capability registry, live/cache/synthetic provenance, decision gates and reports.</p><span>Decision and provenance layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/offshore_simulations" target="_blank" rel="noreferrer"><span class="num">04 · ENGINE</span><h3>offshore_simulations</h3><p>Scenario simulation, optimisation adapters, trajectories and scientific visual outputs.</p><span>Simulation and visual layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/Arshad_Abbasia" target="_blank" rel="noreferrer"><span class="num">05 · PUBLIC</span><h3>Arshad_Abbasia</h3><p>Curated recruiter journey, case-study entry points and the public evidence map.</p><span>Presentation layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/norsk-job-hunt-" target="_blank" rel="noreferrer"><span class="num">06 · IDENTITY</span><h3>norsk-job-hunt-</h3><p>Facts, CV variants, education mapping, HR reviews and claim-control material.</p><span>Identity control plane</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/TRF" target="_blank" rel="noreferrer"><span class="num">07 · RESEARCH</span><h3>TRF</h3><p>Trustworthy-record mechanisms and executable research artefacts.</p><span>Research artefact layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/TRF-thesis" target="_blank" rel="noreferrer"><span class="num">08 · REPRODUCIBILITY</span><h3>TRF-thesis</h3><p>Audit trail, build tooling, thesis evidence and reproducible research packaging.</p><span>Scholarly evidence layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/NGHS-" target="_blank" rel="noreferrer"><span class="num">09 · DESIGN</span><h3>NGHS-</h3><p>Interface reconstruction, research-led visual direction and quality methods.</p><span>Visual-design layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/Birdye_Natal_ephimeris" target="_blank" rel="noreferrer"><span class="num">10 · OTHER RESEARCH</span><h3>Birdye_Natal_ephimeris</h3><p>Multi-system taxonomy and knowledge-architecture experiment, kept off the mechanical recruiter path.</p><span>Knowledge-system experiment</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/claude-mcp-servers" target="_blank" rel="noreferrer"><span class="num">11 · SUPPORT</span><h3>claude-mcp-servers</h3><p>Supporting agent and connector infrastructure where evidence exists.</p><span>Infrastructure only</span></a>
+        <article class="repo" data-group="warehouse"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>Warehouse requirements, engineering checks, case-picker concept and CAD adapters.</p><span style="margin-top:14px;padding-top:0">Mechanical product layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="warehouse">Evidence ↓</button></span></article>
+        <article class="repo" data-group="operations"><span class="num">02 · CORE ENGINE</span><h3>computational_Logistics</h3><p>Behaviour, networks, optimisation, uncertainty and real Norwegian geospatial narratives.</p><span style="margin-top:14px;padding-top:0">Operational-intelligence layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/computational_Logistics" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="operations">Evidence ↓</button></span></article>
+        <article class="repo" data-group="integrity"><span class="num">03 · CONTROL</span><h3>NORA_BUILD_DAY</h3><p>Capability registry, live/cache/synthetic provenance, decision gates and reports.</p><span style="margin-top:14px;padding-top:0">Decision and provenance layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/NORA_BUILD_DAY" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="integrity">Evidence ↓</button></span></article>
+        <article class="repo" data-group="simulation"><span class="num">04 · ENGINE</span><h3>offshore_simulations</h3><p>Scenario simulation, optimisation adapters, trajectories and scientific visual outputs.</p><span style="margin-top:14px;padding-top:0">Simulation and visual layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/offshore_simulations" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="simulation">Evidence ↓</button></span></article>
+        <article class="repo" data-group="visual"><span class="num">05 · PUBLIC</span><h3>Arshad_Abbasia</h3><p>Curated recruiter journey, case-study entry points and the public evidence map.</p><span style="margin-top:14px;padding-top:0">Presentation layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/Arshad_Abbasia" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="visual">Evidence ↓</button></span></article>
+        <article class="repo" data-group="mechanical"><span class="num">06 · IDENTITY</span><h3>norsk-job-hunt-</h3><p>Facts, CV variants, education mapping, HR reviews and claim-control material.</p><span style="margin-top:14px;padding-top:0">Identity control plane</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/norsk-job-hunt-" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="mechanical">Evidence ↓</button></span></article>
+        <article class="repo" data-group="integrity"><span class="num">07 · RESEARCH</span><h3>TRF</h3><p>Trustworthy-record mechanisms and executable research artefacts.</p><span style="margin-top:14px;padding-top:0">Research artefact layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/TRF" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="integrity">Evidence ↓</button></span></article>
+        <article class="repo" data-group="integrity"><span class="num">08 · REPRODUCIBILITY</span><h3>TRF-thesis</h3><p>Audit trail, build tooling, thesis evidence and reproducible research packaging.</p><span style="margin-top:14px;padding-top:0">Scholarly evidence layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/TRF-thesis" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="integrity">Evidence ↓</button></span></article>
+        <article class="repo" data-group="visual"><span class="num">09 · DESIGN</span><h3>NGHS-</h3><p>Interface reconstruction, research-led visual direction and quality methods.</p><span style="margin-top:14px;padding-top:0">Visual-design layer</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/NGHS-" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="visual">Evidence ↓</button></span></article>
+        <article class="repo" data-group="integrity"><span class="num">10 · OTHER RESEARCH</span><h3>Birdye_Natal_ephimeris</h3><p>Multi-system taxonomy and knowledge-architecture experiment, kept off the mechanical recruiter path.</p><span style="margin-top:14px;padding-top:0">Knowledge-system experiment</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/Birdye_Natal_ephimeris" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="integrity">Evidence ↓</button></span></article>
+        <article class="repo" data-group="integrity"><span class="num">11 · SUPPORT</span><h3>claude-mcp-servers</h3><p>Supporting agent and connector infrastructure where evidence exists.</p><span style="margin-top:14px;padding-top:0">Infrastructure only</span><span class="repo-links"><a href="https://github.com/Astheno-sphere/claude-mcp-servers" target="_blank" rel="noreferrer">Repository ↗</a><button type="button" data-evidence-group="integrity">Evidence ↓</button></span></article>
       </div>
     </section>
 
@@ -288,7 +399,7 @@
       <div class="shell">
         <div class="eyebrow">Architecture principle</div>
         <blockquote>Operational models become <em>product requirements</em>. Product requirements become traceable mechanical artefacts.</blockquote>
-        <p>The portfolio is strongest when software and logistics explain better engineering judgement—not when they compete with the mechanical identity.</p>
+        <p>The portfolio is strongest when software and logistics explain better engineering judgement, not when they compete with the mechanical identity.</p>
       </div>
     </section>
   </main>
@@ -307,7 +418,8 @@
   <script>
     const rows = [
       {name:"SolidWorks",group:"mechanical",system:"Mechanical product development",status:"field",label:"Field / work evidence",proof:"Portfolio workshop cases and education record",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
-      {name:"AutoCAD",group:"mechanical",system:"Technical drawing foundation",status:"field",label:"Field / education evidence",proof:"Mechanical education and portfolio record",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
+      {name:"AutoCAD",group:"mechanical",system:"Technical drawing foundation",status:"field",label:"Field / education evidence",proof:"Production drawings, workshop cases and mechanical education record",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
+      {name:"AutoCAD DWG / DXF drawings",group:"mechanical",system:"Production drawing data",status:"field",label:"Field / work evidence",proof:"DWG and DXF drawing workflow behind production drawings in the portfolio workshop record; native drawing files are not published on this page",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
       {name:"Rhino / rhino3dm",group:"mechanical",system:"Parametric geometry",status:"tested",label:"Tested",proof:"Warehouse example generated and re-read; standalone integration evidence",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
       {name:"CadQuery",group:"mechanical",system:"Parametric CAD generator",status:"wired",label:"Wired",proof:"Committed case-picker build generator; neutral export should be published as an artefact",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_cadquery.py"},
       {name:"Grasshopper adapter",group:"mechanical",system:"Parametric CAD target",status:"generated",label:"Generated",proof:"Data-tree and component script generated; live Rhino 8 execution not verified",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/datatree.json"},
@@ -317,6 +429,13 @@
       {name:"Case-picker specification",group:"warehouse",system:"30 kg concept study",status:"tested",label:"Tested gates",proof:"Specification, stability/torque/battery checks and generator tests",url:"https://github.com/Astheno-sphere/warehouse-management-research/tree/main/examples/case-picker-30kg"},
       {name:"Open warehouse ecosystem",group:"warehouse",system:"WMS, fleet and robot references",status:"scouted",label:"Reference ecosystem",proof:"OpenWMS, Open-RMF, ROS 2, MoveIt and related projects are catalogued, not claimed as used",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
       {name:"OpenStreetMap stack",group:"operations",system:"Real network geography",status:"tested",label:"Tested",proof:"OSM/Overpass, OSMnx, GeoPandas, Shapely and NetworkX evidence across logistics systems",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"QGIS",group:"operations",system:"GIS workbench, Molde and Oslo plates",status:"tested",label:"Tested outputs",proof:"Molde pinch points, depot reach, shortest loop and detour plates; Oslo sentrum pipeline",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates"},
+      {name:"OSMnx",group:"operations",system:"Street network graphs from OpenStreetMap",status:"tested",label:"Tested",proof:"Molde and Oslo road graphs feeding routing and depot models",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"GeoPandas / Shapely",group:"operations",system:"Geospatial tables and geometry",status:"tested",label:"Tested",proof:"Building, road and coastline geometry joins across Molde, Oslo and Oslofjord",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"NetworkX",group:"operations",system:"Graph paths and pinch points",status:"tested",label:"Tested",proof:"Dijkstra route transient and junction analysis on the real road graph",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"pyrosm",group:"operations",system:"Norway PBF extracts",status:"tested",label:"Tested",proof:"Country PBF clipped to Molde roads and buildings with out-of-core sharding",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"Kartverket data",group:"operations",system:"Norwegian place and terrain data",status:"tested",label:"Tested",proof:"Stedsnavn place data and DTM points in the combined GIS scene",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"NVDB road data",group:"operations",system:"Norwegian national road database",status:"wired",label:"Wired",proof:"Road attributes, accidents and traffic joins with provenance labels",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
       {name:"Biogeme",group:"operations",system:"Discrete choice modelling",status:"tested",label:"Tested",proof:"Swissmetro discrete-choice evidence package",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/evidence/dcm-swissmetro"},
       {name:"Agent-based / many-futures engine",group:"operations",system:"Behaviour and robustness",status:"tested",label:"Tested",proof:"Documented DCM → ABM → ensemble research workflow",url:"https://github.com/Astheno-sphere/computational_Logistics"},
       {name:"Molde visual narratives",group:"operations",system:"Geospatial decision evidence",status:"tested",label:"Tested outputs",proof:"Freight pinch points, depot reach and route narratives",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates"},
@@ -332,13 +451,27 @@
       {name:"pytest and CI",group:"integrity",system:"Automated verification",status:"tested",label:"Tested",proof:"Repository-specific tests and GitHub Actions; exact counts intentionally not hard-coded here",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/tree/main/tests"},
       {name:"Provenance gates",group:"integrity",system:"Evidence control",status:"tested",label:"Tested",proof:"NORA report gates and per-input live/cache/synthetic labels",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/LEDGER.md"},
       {name:"Research audit trail",group:"integrity",system:"Reproducible research",status:"tested",label:"Documented",proof:"Build tools, change trails, data provenance and review packages",url:"https://github.com/Astheno-sphere/TRF-thesis"},
+      {name:"QGIS / DuckDB export",group:"operations",system:"GIS workbench and columnar export",status:"tested",label:"Tested",proof:"Molde QGIS plates and DuckDB GIS export in NORA scene pipeline",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"CesiumJS / MapLibre",group:"visual",system:"3D twin and map layers",status:"tested",label:"Tested",proof:"Cesium 1.124 and MapLibre fired in combined GIS scene, Molde twin",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"AMPL",group:"simulation",system:"Algebraic optimisation modelling",status:"tested",label:"Tested",proof:"AMPL models in logistics lab and MCP tools",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"SimPy / EMA Workbench",group:"simulation",system:"Discrete event and robust decision simulation",status:"tested",label:"Tested",proof:"Offshore trajectories and many-futures robustness",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"MATSim",group:"operations",system:"Agent transport simulation",status:"tested",label:"Tested",proof:"Molde agent model in computational logistics",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"scikit-learn / SciPy / xarray",group:"operations",system:"Analysis and weather data",status:"tested",label:"Tested",proof:"Energy analytics, metocean grids, optimisation support",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"Pandera / Z3",group:"integrity",system:"Data validation and formal checks",status:"tested",label:"Tested",proof:"NORA validation gates and thesis Z3 9 of 9 bounded check",url:"https://github.com/Astheno-sphere/TRF-thesis"},
+      {name:"Streamlit",group:"integrity",system:"Research demo interface",status:"tested",label:"Tested",proof:"Thesis viewer and decision plates",url:"https://github.com/Astheno-sphere/TRF-thesis"},
+      {name:"MCP servers",group:"integrity",system:"Frontier design and decision automation",status:"wired",label:"Wired",proof:"Warehouse generate_cad, NORA nbd-mcp, Rhino and AMPL MCP tools",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
+      {name:"Entur GTFS / BarentsWatch AIS / Frost MET / NVDB Trafikkdata",group:"operations",system:"Live Norwegian transport and weather data",status:"wired",label:"Wired",proof:"Named connectors with live cache synthetic provenance, not one anonymous bundle",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"pyrosm / MovingPandas / Kartverket",group:"operations",system:"OSM extracts, trajectories, Norwegian place data",status:"tested",label:"Tested",proof:"Norway PBF clipping, AIS trajectories, stedsnavn",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"FFmpeg / Pillow / Remotion Manim GSAP",group:"visual",system:"Film and motion rendering",status:"tested",label:"Tested",proof:"Simulation films and transient route renders",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"pyswisseph",group:"integrity",system:"Ephemeris computation",status:"tested",label:"Tested",proof:"Birdye natal ephemeris core dependency, Skyfield Astropy crosscheck optional",url:"https://github.com/Astheno-sphere/Birdye_Natal_ephimeris"},
+      {name:"build123d / FreeCAD / OpenSCAD / MuJoCo Gazebo OpenCV",group:"warehouse",system:"CAD and robot simulation references",status:"scouted",label:"Reference ecosystem",proof:"Catalogued in warehouse library tools, not claimed native",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
       {name:"Knowledge-bank entries",group:"integrity",system:"Research inventory",status:"scouted",label:"Catalogued, not used",proof:"Thousands of entries support discovery; they are not personal tool claims",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/knowledge-bank"}
     ];
 
     const list=document.getElementById("tool-list");
     const empty=document.getElementById("empty");
     const search=document.getElementById("search");
-    const filterButtons=[...document.querySelectorAll(".filter")];
+    const filterButtons=[...document.querySelectorAll(".filter[data-filter]")];
     const workers=[...document.querySelectorAll(".worker")];
     let filter="all", group="all", query="";
 
@@ -349,31 +482,43 @@
         return (filter==="all"||r.status===filter)&&(group==="all"||r.group===group)&&hay.includes(query);
       });
       for(const r of shown){
-        const row=document.createElement("article");
+        const row=document.createElement("a");
         row.className="tool-row";
+        row.href=r.url; row.target="_blank"; row.rel="noreferrer";
+        row.setAttribute("aria-label",r.name+" evidence: "+r.proof);
         row.innerHTML=
           '<div class="tool-name">'+r.name+'</div>'+
           '<div class="tool-system">'+r.system+'</div>'+
-          '<div class="tool-proof"><a href="'+r.url+'" target="_blank" rel="noreferrer">'+r.proof+'</a></div>'+
+          '<div class="tool-proof">'+r.proof+' <span class="go">↗</span></div>'+
           '<div><span class="status" data-status="'+r.status+'">'+r.label+'</span></div>';
         list.appendChild(row);
       }
-      empty.style.display=shown.length?"none":"block";
+      empty.style.display=shown.length?"none":"block"; const c=document.getElementById("result-count"); if(c)c.textContent=shown.length+" evidence rows shown";
     }
 
     search.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
-    filterButtons.forEach(b=>b.addEventListener("click",()=>{
+    function setGroup(next,scroll){
+      group=next;
+      workers.forEach(x=>{const on=group===x.dataset.group;x.classList.toggle("active",on);x.setAttribute("aria-pressed",on?"true":"false")});
+      if(scroll)document.getElementById("evidence").scrollIntoView({behavior:"smooth"});
+      render();
+    }
+    filterButtons.forEach(b=>{b.setAttribute("aria-pressed",b.classList.contains("active")?"true":"false");b.addEventListener("click",()=>{
       filter=b.dataset.filter;
-      filterButtons.forEach(x=>x.classList.toggle("active",x===b));
+      filterButtons.forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});
       render();
-    }));
+    })});
     workers.forEach(w=>w.addEventListener("click",()=>{
-      const next=w.dataset.group;
-      group=group===next?"all":next;
-      workers.forEach(x=>x.classList.toggle("active",group===x.dataset.group));
-      document.getElementById("evidence").scrollIntoView({behavior:"smooth"});
-      render();
+      setGroup(group===w.dataset.group?"all":w.dataset.group,true);
     }));
+    document.querySelectorAll("[data-evidence-group]").forEach(b=>b.addEventListener("click",()=>{
+      setGroup(b.dataset.evidenceGroup,true);
+    }));
+    document.getElementById("clear-filters").addEventListener("click",()=>{
+      filter="all";query="";search.value="";
+      filterButtons.forEach(x=>{const on=x.dataset.filter==="all";x.classList.toggle("active",on);x.setAttribute("aria-pressed",on?"true":"false")});
+      setGroup("all",false);
+    });
     render();
   </script>
 </body>
