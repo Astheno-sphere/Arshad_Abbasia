@@ -242,7 +242,7 @@
       </div>
       <div class="tool-controls">
         <label>
-          <span class="eyebrow" style="display:block;margin-bottom:8px">Search evidence</span>
+          <span class="eyebrow" style="display:block;margin-bottom:8px">Search evidence, tool, repo or status</span>
           <input id="search" class="search" type="search" placeholder="Search tool, system, repository or status" autocomplete="off">
         </label>
         <div>
@@ -257,7 +257,7 @@
           </div>
         </div>
       </div>
-      <div class="evidence-list" id="tool-list" aria-live="polite"></div>
+      <div class="evidence-list" id="tool-list" aria-live="polite" aria-live="polite"></div>
       <div class="empty" id="empty">No evidence rows match this view.</div>
     </section>
 
@@ -332,6 +332,20 @@
       {name:"pytest and CI",group:"integrity",system:"Automated verification",status:"tested",label:"Tested",proof:"Repository-specific tests and GitHub Actions; exact counts intentionally not hard-coded here",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/tree/main/tests"},
       {name:"Provenance gates",group:"integrity",system:"Evidence control",status:"tested",label:"Tested",proof:"NORA report gates and per-input live/cache/synthetic labels",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/LEDGER.md"},
       {name:"Research audit trail",group:"integrity",system:"Reproducible research",status:"tested",label:"Documented",proof:"Build tools, change trails, data provenance and review packages",url:"https://github.com/Astheno-sphere/TRF-thesis"},
+      {name:"QGIS / DuckDB export",group:"operations",system:"GIS workbench and columnar export",status:"tested",label:"Tested",proof:"Molde QGIS plates and DuckDB GIS export in NORA scene pipeline",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"CesiumJS / MapLibre",group:"visual",system:"3D twin and map layers",status:"tested",label:"Tested",proof:"Cesium 1.124 and MapLibre fired in combined GIS scene, Molde twin",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"AMPL",group:"simulation",system:"Algebraic optimisation modelling",status:"tested",label:"Tested",proof:"AMPL models in logistics lab and MCP tools",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"SimPy / EMA Workbench",group:"simulation",system:"Discrete event and robust decision simulation",status:"tested",label:"Tested",proof:"Offshore trajectories and many-futures robustness",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"MATSim",group:"operations",system:"Agent transport simulation",status:"tested",label:"Tested",proof:"Molde agent model in computational logistics",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"scikit-learn / SciPy / xarray",group:"operations",system:"Analysis and weather data",status:"tested",label:"Tested",proof:"Energy analytics, metocean grids, optimisation support",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"Pandera / Z3",group:"integrity",system:"Data validation and formal checks",status:"tested",label:"Tested",proof:"NORA validation gates and thesis Z3 9 of 9 bounded check",url:"https://github.com/Astheno-sphere/TRF-thesis"},
+      {name:"Streamlit",group:"integrity",system:"Research demo interface",status:"tested",label:"Tested",proof:"Thesis viewer and decision plates",url:"https://github.com/Astheno-sphere/TRF-thesis"},
+      {name:"MCP servers",group:"integrity",system:"Frontier design and decision automation",status:"wired",label:"Wired",proof:"Warehouse generate_cad, NORA nbd-mcp, Rhino and AMPL MCP tools",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
+      {name:"Entur GTFS / BarentsWatch AIS / Frost MET / NVDB Trafikkdata",group:"operations",system:"Live Norwegian transport and weather data",status:"wired",label:"Wired",proof:"Named connectors with live cache synthetic provenance, not one anonymous bundle",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"pyrosm / MovingPandas / Kartverket",group:"operations",system:"OSM extracts, trajectories, Norwegian place data",status:"tested",label:"Tested",proof:"Norway PBF clipping, AIS trajectories, stedsnavn",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"FFmpeg / Pillow / Remotion Manim GSAP",group:"visual",system:"Film and motion rendering",status:"tested",label:"Tested",proof:"Simulation films and transient route renders",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"pyswisseph",group:"integrity",system:"Ephemeris computation",status:"tested",label:"Tested",proof:"Birdye natal ephemeris core dependency, Skyfield Astropy crosscheck optional",url:"https://github.com/Astheno-sphere/Birdye_Natal_ephimeris"},
+      {name:"build123d / FreeCAD / OpenSCAD / MuJoCo Gazebo OpenCV",group:"warehouse",system:"CAD and robot simulation references",status:"scouted",label:"Reference ecosystem",proof:"Catalogued in warehouse library tools, not claimed native",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
       {name:"Knowledge-bank entries",group:"integrity",system:"Research inventory",status:"scouted",label:"Catalogued, not used",proof:"Thousands of entries support discovery; they are not personal tool claims",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/knowledge-bank"}
     ];
 
@@ -358,7 +372,7 @@
           '<div><span class="status" data-status="'+r.status+'">'+r.label+'</span></div>';
         list.appendChild(row);
       }
-      empty.style.display=shown.length?"none":"block";
+      empty.style.display=shown.length?"none":"block"; const c=document.getElementById("result-count"); if(c)c.textContent=shown.length+" evidence rows shown";
     }
 
     search.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
