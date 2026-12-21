@@ -269,7 +269,7 @@
         Arshad Engineering Systems
       </a>
       <nav aria-label="Primary navigation">
-        <a href="index.html">Portfolio</a>
+        <a href="https://muse.ai/files/1328517173678885/1509967967729542/0oc3jhkei7hhqkz18kjydtt2/Arshad_Abbasia_Portefolje.pdf" download="Arshad_Abbasia_Portefolje.pdf" data-portfolio-download aria-label="Download portfolio PDF">Portfolio</a>
         <a href="#architecture">Architecture</a>
         <a href="#cad">CAD</a>
         <a href="#evidence">Evidence</a>
@@ -684,5 +684,19 @@
       if(e.key==="Escape"&&document.activeElement===search){search.value="";query="";render();search.blur();}
     });
   </script>
+<script>
+document.querySelectorAll('[data-portfolio-download]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    // Cross-origin download attribute is ignored by browsers; fetch as blob so click truly downloads.
+    // If fetch/CORS fails, fall through to normal navigation to the hosted PDF.
+    e.preventDefault();
+    fetch(a.href).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(function(b){
+      var u=URL.createObjectURL(b); var l=document.createElement('a');
+      l.href=u; l.download='Arshad_Abbasia_Portefolje.pdf'; document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function(){URL.revokeObjectURL(u);},4000);
+    }).catch(function(){ window.location.href=a.href; });
+  });
+});
+</script>
 </body>
 </html>
