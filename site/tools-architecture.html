@@ -37,6 +37,26 @@
     .hero-note p{margin:0}
     .truth-line{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--quiet);font-size:.84rem}
     .truth-line span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:50%;margin-right:9px;vertical-align:2px}
+
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:10px 15px;font-size:.88rem;font-weight:720}
+    .primary-action{background:var(--text);color:#090909;border:1px solid var(--text)}
+    .primary-action:hover,.primary-action:focus-visible{background:var(--accent);border-color:var(--accent);outline:none}
+    .secondary-action{border:1px solid var(--line2);color:#d5d3ce;background:#090909}
+    .secondary-action:hover,.secondary-action:focus-visible{border-color:var(--accent);color:var(--text);outline:none}
+    .fit-section{padding:30px 0 92px}
+    .fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .fit-card{border:1px solid var(--line);border-radius:14px;background:#080808;padding:24px;min-height:225px;display:flex;flex-direction:column}
+    .fit-card .fit-no{color:var(--accent);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+    .fit-card h3{font-size:1.2rem;line-height:1.2;margin:24px 0 10px}
+    .fit-card p{color:var(--muted);margin:0;font-size:.93rem}
+    .fit-card strong{display:block;color:#dedbd5;margin-top:auto;padding-top:26px;font-size:.84rem}
+    .journey{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:#070707}
+    .journey-step{position:relative;padding-right:18px}
+    .journey-step:not(:last-child)::after{content:"";position:absolute;right:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+    .journey-step span{display:block;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+    .journey-step strong{font-size:.91rem}
+    .fit-note{margin:18px 0 0;color:var(--muted);max-width:850px}
     .architecture{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,48px);background:linear-gradient(180deg,#080808 0%,#050505 100%);box-shadow:0 30px 90px rgba(0,0,0,.38)}
     .control{text-align:center;padding:4px 12px 26px}
     .control h2{font-size:clamp(1.55rem,3vw,2.25rem);margin:8px 0 10px;letter-spacing:-.035em}
@@ -100,17 +120,18 @@
     .footer a{color:#c8c6c1;border-bottom:1px solid #444}
     .legend-note{font-size:.82rem;color:var(--quiet);margin-top:18px;text-align:center}
     @media(max-width:850px){
-      .site-head .shell{height:auto;padding:14px 0;align-items:flex-start}nav{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:flex-end}.hero{padding-top:72px}.hero-grid,.section-head{grid-template-columns:1fr}.hero-note{max-width:600px}
+      .fit-grid{grid-template-columns:1fr}.journey{grid-template-columns:1fr 1fr}.journey-step:nth-child(2)::after{display:none}
+      nav{display:none}.hero{padding-top:72px}.hero-grid,.section-head{grid-template-columns:1fr}.hero-note{max-width:600px}
       .tool-controls{grid-template-columns:1fr}.filters{justify-content:flex-start}
       .tool-row{grid-template-columns:1fr 1fr}.tool-proof{grid-column:1/-1}.repo-grid{grid-template-columns:1fr 1fr}
     }
     @media(max-width:600px){
+      .journey{grid-template-columns:1fr}.journey-step::after{display:none}.hero-actions a{width:100%}
       .shell{width:min(calc(100% - 24px),var(--max))}.workers,.repo-grid{grid-template-columns:1fr}
       .architecture{padding:20px 14px}.worker{min-height:148px}.tool-row{grid-template-columns:1fr;gap:7px}.tool-proof{grid-column:auto}
       .footer .shell{display:block}.footer-links{margin-top:24px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worker{transition:none}}
-  .profile{display:grid;grid-template-columns:180px 1fr;gap:28px;border:1px solid var(--line);border-radius:18px;padding:26px;background:#080808}.profile img{width:160px;height:160px;border-radius:14px;object-fit:cover;border:1px solid var(--line2)}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a,.case a{border:1px solid var(--line2);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}.links a:hover,.case a:hover{border-color:var(--accent);color:var(--text)}.case{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.case p{color:var(--muted)}@media(max-width:600px){.profile{grid-template-columns:1fr}.profile img{width:120px;height:120px}}
   </style>
 </head>
 <body>
@@ -123,11 +144,10 @@
         Arshad Engineering Systems
       </a>
       <nav aria-label="Primary navigation">
-        <a href="https://muse.ai/files/1328517173678885/1509967967729542/0oc3jhkei7hhqkz18kjydtt2/Arshad_Abbasia_Portefolje.pdf" download="Arshad_Abbasia_Portefolje.pdf">Portfolio PDF</a>
+        <a href="#fit">Where I fit</a>
         <a href="#architecture">Architecture</a>
         <a href="#evidence">Evidence</a>
         <a href="#repositories">Repositories</a>
-        <a href="#profile">GitHub</a>
         <a href="#principle">Method</a>
       </nav>
     </div>
@@ -139,11 +159,15 @@
         <div>
           <div class="eyebrow">Mechanical product development · systems thinking</div>
           <h1>The machine and the system it must survive.</h1>
-          <p class="lede">Welcome, please explore. I hope you find something useful here. I am Arshad, a mechanical engineer who understands the warehouse, supply chain and logistics around the machine. Place me where design, production and operations meet. If there is something I can teach, or something cool we can build together, let us do it.</p>
+          <p class="lede">A traceable architecture connecting mechanical design, warehouse requirements, operational intelligence, simulation and research evidence—without presenting catalogued tools as personal experience.</p>
+          <div class="hero-actions">
+            <a class="primary-action" href="https://muse.ai/files/1328517173678885/1509967967729542/0oc3jhkei7hhqkz18kjydtt2/Arshad_Abbasia_Portefolje.pdf" target="_blank" rel="noreferrer">View portfolio PDF</a>
+            <a class="secondary-action" href="#fit">See where I contribute</a>
+          </div>
         </div>
         <aside class="hero-note">
-          <strong>Where I can help you</strong>
-          <p>Mechanical design and production first. Warehouse and supply chain next. Logistics modelling and frontier automation where they make the product better. Please explore the proof below, each claim shows its source.</p>
+          <strong>How to read this page</strong>
+          <p>Start with the six systems. Open one to filter the evidence ledger. Every capability carries a status, source repository and limitation.</p>
         </aside>
       </div>
       <div class="truth-line" aria-label="Portfolio principles">
@@ -153,6 +177,44 @@
         <span>Reference is not experience</span>
       </div>
     </div>
+
+
+    <section id="fit" class="shell fit-section" aria-labelledby="fit-title">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Recruiter view</div>
+          <h2 id="fit-title">Resourceful across the product journey.</h2>
+        </div>
+        <p>The technical landscape below supports one practical identity: a mechanical product developer who can connect the machine, its production path and the operational system around it.</p>
+      </div>
+      <div class="fit-grid">
+        <article class="fit-card">
+          <span class="fit-no">01 · Design</span>
+          <h3>Mechanical product development</h3>
+          <p>CAD, drawings, tolerances, DFM/DFA, prototypes, load cases and design iteration.</p>
+          <strong>Place me in product development, mechanical design or engineering improvement.</strong>
+        </article>
+        <article class="fit-card">
+          <span class="fit-no">02 · Industrialise</span>
+          <h3>Production, suppliers and delivery</h3>
+          <p>Supplier clarification, manufacturing feedback, quality, procurement and fixed-date coordination.</p>
+          <strong>Place me between design, production, suppliers, quality and service.</strong>
+        </article>
+        <article class="fit-card">
+          <span class="fit-no">03 · Operate</span>
+          <h3>Warehouse and operational intelligence</h3>
+          <p>Payload, reach, stability, material flow, routing, uptime, maintainability and evidence-led decisions.</p>
+          <strong>Place me in warehouse automation, process improvement or technical operations.</strong>
+        </article>
+      </div>
+      <div class="journey" aria-label="Professional journey">
+        <div class="journey-step"><span>Foundation</span><strong>Workshop engineering and manufacturing</strong></div>
+        <div class="journey-step"><span>Delivery</span><strong>Products, suppliers and fixed-date logistics</strong></div>
+        <div class="journey-step"><span>Systems</span><strong>MSc logistics and operational modelling</strong></div>
+        <div class="journey-step"><span>Frontier</span><strong>Traceable CAD, simulation and decision workflows</strong></div>
+      </div>
+      <p class="fit-note">Best fit: roles where mechanical products must be manufacturable, delivered reliably and useful in the real operating environment.</p>
+    </section>
 
     <section id="architecture" class="shell" aria-labelledby="architecture-title">
       <div class="architecture">
@@ -239,9 +301,9 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">Evidence ledger</div>
-          <h2 id="evidence-title">See the proof, tool by tool.</h2>
+          <h2 id="evidence-title">Inspect the proof.</h2>
         </div>
-        <p>If you are placing me in a team, start here. Search a tool you need, see where I used it, and open the repository. What is generated or only catalogued is labelled plainly.</p>
+        <p>This is a selected capability map, not a claim to know every item catalogued across the repositories. Search or filter, then follow the evidence path.</p>
       </div>
       <div class="tool-controls">
         <label>
@@ -268,9 +330,9 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">Repository graph</div>
-          <h2 id="repo-title">My GitHub, in plain roles.</h2>
+          <h2 id="repo-title">Eleven repositories. Defined roles.</h2>
         </div>
-        <p>Each repository has one job. Together they show how I design, model, test and document. Open any card to inspect the work yourself.</p>
+        <p>Repositories remain independent systems connected by claims, evidence, geometry, model and visual contracts. The portfolio does not pretend they form one production platform.</p>
       </div>
       <div class="repo-grid">
         <a class="repo" href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>Warehouse requirements, engineering checks, case-picker concept and CAD adapters.</p><span>Mechanical product layer</span></a>
@@ -287,25 +349,11 @@
       </div>
     </section>
 
-    <section id="profile" class="shell" aria-labelledby="profile-title"><div class="section-head"><div><div class="eyebrow">GitHub and research record</div><h2 id="profile-title">Arshad Abbasia, in the open.</h2></div><p>Mechanical engineer, MSc Sustainable Energy Logistics, HiMolde. My work is public so you can check it before we speak.</p></div>
-<div class="profile"><img src="https://github.com/Astheno-sphere.png" alt="Arshad Abbasia GitHub profile image" loading="lazy"><div><h3>GitHub: Astheno-sphere</h3><p>Warehouse design study, computational logistics, offshore simulation, NORA decision work and thesis code. Each repository states what is tested, wired, generated or only catalogued.</p><div class="links">
-<a href="https://github.com/Astheno-sphere" target="_blank" rel="noreferrer">GitHub profile</a>
-<a href="https://orcid.org/0000-0001-9461-9442" target="_blank" rel="noreferrer">ORCID 0000-0001-9461-9442</a>
-<a href="https://doi.org/10.5281/zenodo.23819274" target="_blank" rel="noreferrer">Zenodo thesis concept</a>
-<a href="https://doi.org/10.5281/zenodo.23989242" target="_blank" rel="noreferrer">Zenodo v1.3.0</a>
-<a href="https://trfhimolde.streamlit.app" target="_blank" rel="noreferrer">TRF thesis Streamlit</a>
-<a href="https://github.com/Astheno-sphere/TRF-thesis" target="_blank" rel="noreferrer">TRF thesis code</a></div>
-<div class="case"><h3>Netlify research assets, case studies</h3><p>Small public models I built to study an operation from the outside. They are product and market studies, not operational findings. Please open one and judge the thinking.</p><div class="links">
-<a href="https://harmonious-gecko-4e9728.netlify.app/" target="_blank" rel="noreferrer">Veoy route and fleet</a>
-<a href="https://gsfleet-product-brain.netlify.app/" target="_blank" rel="noreferrer">GSFleet diagnostic</a>
-<a href="https://norsk-datacentre-logistics.netlify.app/" target="_blank" rel="noreferrer">Data centre logistics</a>
-<a href="https://norsk-battery-landscape.netlify.app/" target="_blank" rel="noreferrer">Norwegian battery landscape</a>
-<a href="https://lighthearted-faloodeh-73d166.netlify.app/" target="_blank" rel="noreferrer">Photoncycle graph</a></div></div></div></div></section>
-<section id="principle" class="principle">
+    <section id="principle" class="principle">
       <div class="shell">
         <div class="eyebrow">Architecture principle</div>
         <blockquote>Operational models become <em>product requirements</em>. Product requirements become traceable mechanical artefacts.</blockquote>
-        <p>I bring this quietly and practically: sound mechanical work, respect for production, and models that help a team decide. That is how I hope to contribute, now and as tools change.</p>
+        <p>The portfolio is strongest when software and logistics explain better engineering judgement—not when they compete with the mechanical identity.</p>
       </div>
     </section>
   </main>
@@ -349,25 +397,26 @@
       {name:"pytest and CI",group:"integrity",system:"Automated verification",status:"tested",label:"Tested",proof:"Repository-specific tests and GitHub Actions; exact counts intentionally not hard-coded here",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/tree/main/tests"},
       {name:"Provenance gates",group:"integrity",system:"Evidence control",status:"tested",label:"Tested",proof:"NORA report gates and per-input live/cache/synthetic labels",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/LEDGER.md"},
       {name:"Research audit trail",group:"integrity",system:"Reproducible research",status:"tested",label:"Documented",proof:"Build tools, change trails, data provenance and review packages",url:"https://github.com/Astheno-sphere/TRF-thesis"},
-      {name:"Knowledge-bank entries",group:"integrity",system:"Research inventory",status:"scouted",label:"Catalogued, not used",proof:"Thousands of entries support discovery; they are not personal tool claims",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/knowledge-bank"}
-      ,{name:"QGIS / GIS plates",group:"operations",system:"GIS analysis",status:"tested",label:"Tested",proof:"Molde and Oslo GIS plates, depot and pinch-point evidence",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates"},
-      {name:"Kartverket / NVDB data",group:"operations",system:"Norwegian road and map data",status:"wired",label:"Wired",proof:"Kartverket and NVDB joins in Oslo and Molde models",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"AutoCAD DWG / DXF",group:"mechanical",system:"Production drawings",status:"field",label:"Field / education evidence",proof:"Production drawing foundation, native files in portfolio record",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
-      {name:"MCP generate_cad",group:"mechanical",system:"Design automation",status:"tested",label:"Tested",proof:"Warehouse MCP generates CAD targets from specification",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
-      {name:"CadQuery STEP re-read",group:"mechanical",system:"Neutral CAD export",status:"tested",label:"Tested",proof:"36-part case picker STEP exported and solids re-read",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
-      {name:"AMPL",group:"simulation",system:"Optimisation modelling",status:"tested",label:"Tested",proof:"Robust logistics models with solver evidence",url:"https://github.com/Astheno-sphere/computational_Logistics"},
-      {name:"MATSim / EMA Workbench",group:"simulation",system:"Agent simulation and uncertainty",status:"tested",label:"Tested",proof:"Molde agent model and many-futures robustness runs",url:"https://github.com/Astheno-sphere/computational_Logistics"},
-      {name:"DuckDB / Pandera",group:"integrity",system:"Data gates",status:"tested",label:"Tested",proof:"GIS export queries and schema validation gates",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"SimPy",group:"simulation",system:"Discrete-event simulation",status:"tested",label:"Tested",proof:"Offshore operations simulated in time with gates",url:"https://github.com/Astheno-sphere/offshore_simulations"},
-      {name:"pyrosm / MovingPandas / xarray",group:"operations",system:"Geospatial and weather data",status:"tested",label:"Tested",proof:"Norway PBF, trajectories and MET weather joins",url:"https://github.com/Astheno-sphere/offshore_simulations"},
-      {name:"BarentsWatch AIS / Entur GTFS",group:"operations",system:"Live maritime and transit data",status:"wired",label:"Wired",proof:"AIS and timetable connectors with provenance labels",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"Trafikkdata / Frost / SSB",group:"operations",system:"Live Norway connectors",status:"wired",label:"Wired",proof:"Oslo ranking from Trafikkdata, MET Frost and SSB data",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"Vegvesen / FUSen workflows",group:"simulation",system:"Company decision workflows",status:"tested",label:"Tested, synthetic labelled",proof:"Salting baseline and efficiency workflows, mechanism only",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"CesiumJS / MapLibre",group:"visual",system:"3D twin and map layers",status:"tested",label:"Tested",proof:"Molde twin scene and Oslo layers on real GIS data",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"FFmpeg / Pillow",group:"visual",system:"Film and plate rendering",status:"tested",label:"Tested",proof:"Simulation films rendered after gates pass",url:"https://github.com/Astheno-sphere/offshore_simulations"},
-      {name:"Z3 / Streamlit",group:"integrity",system:"Formal checks and thesis demo",status:"tested",label:"Tested",proof:"Bounded Z3 checks and thesis viewer",url:"https://github.com/Astheno-sphere/TRF-thesis"},
-      {name:"pyswisseph",group:"integrity",system:"Ephemeris computation",status:"tested",label:"Tested",proof:"Birdye sky computation with source checks",url:"https://github.com/Astheno-sphere/Birdye_Natal_ephimeris"},
-      {name:"GitHub Actions",group:"integrity",system:"CI and data refresh",status:"tested",label:"Tested",proof:"Repository CI, evals and scheduled data workflows",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"}
+      {name:"Knowledge-bank entries",group:"integrity",system:"Research inventory",status:"scouted",label:"Catalogued, not used",proof:"Thousands of entries support discovery; they are not personal tool claims",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/knowledge-bank"},
+      {name:"QGIS / GeoPandas",group:"operations",system:"Geospatial analysis",status:"tested",label:"Tested outputs",proof:"Molde and transport evidence plates built from real Norwegian geography",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates"},
+      {name:"OSMnx / NetworkX / Shapely",group:"operations",system:"Network and geometry analysis",status:"tested",label:"Tested",proof:"Road graphs, routing, geometry operations and real-network analysis",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"AMPL / amplpy",group:"simulation",system:"Mathematical optimisation interface",status:"tested",label:"Tested interface",proof:"Academic optimisation interface and MCP adapter; licence/runtime boundaries documented",url:"https://github.com/Astheno-sphere/offshore_simulations/tree/main/tools/ampl_mcp"},
+      {name:"SciPy / HiGHS",group:"simulation",system:"LP and MILP optimisation",status:"tested",label:"Tested",proof:"Linear and mixed-integer optimisation used in gated workflows",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"SimPy",group:"simulation",system:"Discrete-event simulation",status:"tested",label:"Tested",proof:"Time-based operational simulation in logistics workflows",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"EMA Workbench / PRIM",group:"simulation",system:"Uncertainty and scenario discovery",status:"tested",label:"Tested",proof:"Many-futures analysis and scenario discovery in computational logistics",url:"https://github.com/Astheno-sphere/computational_Logistics"},
+      {name:"Pandas / NumPy / Pydantic",group:"integrity",system:"Data and contract foundation",status:"wired",label:"Wired",proof:"Core dataframes, arrays and validated configuration/result contracts",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"NVDB / Trafikkdata / Entur",group:"operations",system:"Norwegian mobility APIs",status:"wired",label:"Wired / live varies",proof:"Connector evidence with live/cache/synthetic provenance retained per source",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"PVGIS / electricity-price APIs",group:"operations",system:"Energy data connectors",status:"wired",label:"Wired",proof:"Keyless connectors for PV yield and Norwegian spot-price workflows",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"MET Frost / BarentsWatch AIS",group:"operations",system:"Weather and maritime data",status:"wired",label:"Wired / credentialled",proof:"Adapters and evidence exist; live availability depends on credentials and source",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"FFmpeg / Remotion / Manim",group:"visual",system:"Technical storytelling",status:"tested",label:"Tested outputs",proof:"Film, animation and analytical storytelling workflows",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"Cesium / MapLibre",group:"visual",system:"Geospatial digital-twin presentation",status:"wired",label:"Wired / project-specific",proof:"Geospatial visual layers and digital-twin research; evidence remains repository-specific",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"MCP servers",group:"integrity",system:"Agent-accessible engineering tools",status:"tested",label:"Tested interfaces",proof:"Repository-specific servers expose bounded tools for optimisation, decisions and CAD generation",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
+      {name:"Docker / GitHub Actions",group:"integrity",system:"Reproducible execution",status:"wired",label:"Wired",proof:"Environment packaging, CI, scheduled fetches, solver and render workflows",url:"https://github.com/Astheno-sphere/offshore_simulations/tree/main/.github/workflows"},
+      {name:"OpenFOAM",group:"simulation",system:"Computational fluid dynamics",status:"tested",label:"Smoke-tested only",proof:"Environment smoke test; no claim of production CFD mastery",url:"https://github.com/Astheno-sphere/Arshad_Abbasia/blob/main/TOOL-MAP.md"},
+      {name:"build123d / FreeCAD / OpenSCAD",group:"mechanical",system:"Open CAD ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Relevant open CAD routes catalogued for future neutral-file workflows",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"ROS 2 / Nav2 / MoveIt 2 / Open-RMF",group:"warehouse",system:"Robot and fleet ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Warehouse robotics projects mapped; not presented as personal native operation",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"Gazebo / MuJoCo",group:"warehouse",system:"Robot simulation ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Simulation options catalogued for future validation workflows",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"OpenWMS / InvenTree / OpenBoxes / ERPNext / Odoo",group:"warehouse",system:"Open warehouse and inventory ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Open systems mapped as integration references, not claimed as deployed experience",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"}
     ];
 
     const list=document.getElementById("tool-list");
