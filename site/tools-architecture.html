@@ -203,6 +203,47 @@
       .graph-line{gap:6px}.graph-line a{padding:8px 12px}
       .plate{aspect-ratio:16/9}
     }
+
+    /* v4: profile, CAD, portfolio PDF, utilities, print */
+    .profile{display:flex;gap:20px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:28px;background:#080808;flex-wrap:wrap}
+    .profile img.avatar{width:76px;height:76px;border-radius:50%;border:1px solid var(--line2);object-fit:cover;background:#111}
+    .profile-id{min-width:220px;flex:1}
+    .profile-id strong{display:block;font-size:1.25rem;letter-spacing:-.02em}
+    .profile-id span{color:var(--muted);font-size:.92rem}
+    .profile-links{display:flex;flex-wrap:wrap;gap:8px}
+    .pill,.share-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--line2);border-radius:999px;background:#0a0a0a;color:#d8d4ce;font-size:.86rem;cursor:pointer}
+    .pill:hover,.pill:focus-visible,.share-btn:hover,.share-btn:focus-visible{border-color:var(--accent);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
+    .cad-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+    .cad-card{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#080808;min-height:44px;transition:border-color .18s,transform .18s}
+    .cad-card:hover,.cad-card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:2px solid var(--accent);outline-offset:3px}
+    .cad-card .art{aspect-ratio:16/10;background:#0a0a0a;display:block}
+    .cad-card img.art{width:100%;object-fit:cover;background:#0a0a0a;filter:grayscale(.35) sepia(.15) contrast(1.04) brightness(.92)}
+    .cad-card svg.art{width:100%;height:auto}
+    .cad-card figcaption{padding:16px 18px 18px;color:var(--muted);font-size:.9rem}
+    .cad-card figcaption b{display:block;color:var(--text);font-size:1rem;margin-bottom:5px}
+    .cad-card .tag{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:4px 9px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+    .adapter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .honest-note{color:var(--quiet);font-size:.88rem;margin:16px 0 0;max-width:900px}
+    .pdf-card{border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,44px);background:linear-gradient(180deg,#0a0a0a,#060606);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:36px;align-items:center}
+    .pdf-card h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1;letter-spacing:-.05em;margin:10px 0 14px}
+    .pdf-card p{color:var(--muted);margin:0}
+    .pdf-actions{display:flex;flex-direction:column;gap:10px}
+    .pdf-actions a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:14px 18px;border:1px solid var(--line2);border-radius:14px;background:#0a0a0a}
+    .pdf-actions a.primary{border-color:var(--accent);background:var(--accent-soft)}
+    .pdf-actions a:hover,.pdf-actions a:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+    .back-top{position:fixed;right:18px;bottom:18px;z-index:30;min-width:52px;min-height:52px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;background:rgba(10,10,10,.92);color:var(--text);opacity:0;pointer-events:none;transition:opacity .2s}
+    .back-top.show{opacity:1;pointer-events:auto}
+    .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:#111;font:inherit;font-size:.82em}
+    @media(max-width:1024px){.cad-grid{grid-template-columns:1fr 1fr}.cad-card:first-child{grid-column:1/-1}}
+    @media(max-width:700px){.cad-grid,.pdf-card{grid-template-columns:1fr}.profile{gap:14px}.profile img.avatar{width:60px;height:60px}.back-top{right:12px;bottom:12px}}
+    @media print{
+      :root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#bbb;--line2:#999;--text:#111;--muted:#333;--quiet:#555;--accent:#6b4f2e;--accent-soft:#f3ece3}
+      body{background:#fff;color:#111}.site-head,.back-top,.share-btn,.tool-controls,.filters,.graph-line{display:none!important}
+      .shell{width:100%}.hero,section{padding:28px 0}.architecture,.profile,.pdf-card,.cad-card,.repo,.worker{background:#fff;box-shadow:none;break-inside:avoid}
+      .plate img,.cad-card img.art{filter:none}a{color:#111}.tool-row,.repo,.cad-card{break-inside:avoid}
+      .footer{color:#333}
+    }
   </style>
 </head>
 <body>
@@ -217,9 +258,11 @@
       <nav aria-label="Primary navigation">
         <a href="index.html">Portfolio</a>
         <a href="#architecture">Architecture</a>
+        <a href="#cad">CAD</a>
         <a href="#evidence">Evidence</a>
         <a href="#repositories">Repositories</a>
         <a href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer">Warehouse</a>
+        <a href="#portfolio-pdf">Portfolio PDF</a>
         <a href="mailto:arshad.a.abbasia@himolde.no?subject=CV%20request">CV</a>
         <a href="mailto:arshad.a.abbasia@himolde.no">Contact</a>
       </nav>
@@ -244,6 +287,23 @@
         <span>Current status stays attached</span>
         <span>Generated is not native-run</span>
         <span>Reference is not experience</span>
+      </div>
+
+      <div class="profile" aria-label="Profile and research identifiers">
+        <img class="avatar" src="https://github.com/Astheno-sphere.png" alt="GitHub profile photo for Astheno-sphere" width="76" height="76" loading="lazy">
+        <div class="profile-id">
+          <strong>Arshad Abbasia</strong>
+          <span>Mechanical engineer · Molde, Norway · GitHub Astheno-sphere</span>
+        </div>
+        <div class="profile-links">
+          <a class="pill" href="https://github.com/Astheno-sphere" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="pill" href="https://orcid.org/0000-0001-9461-9442" target="_blank" rel="noreferrer">ORCID 0000-0001-9461-9442 ↗</a>
+          <a class="pill" href="https://doi.org/10.5281/zenodo.23819274" target="_blank" rel="noreferrer">Zenodo concept DOI ↗</a>
+          <a class="pill" href="https://doi.org/10.5281/zenodo.23989242" target="_blank" rel="noreferrer">Zenodo v1.3.0 DOI ↗</a>
+          <a class="pill" href="https://www.linkedin.com/in/arshad-abbasiaa/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="pill" href="mailto:arshad.a.abbasia@himolde.no">Contact</a>
+          <button class="share-btn" id="share-link" type="button">Copy page link</button>
+        </div>
       </div>
       <div class="plates" aria-label="Portfolio plates from computational_Logistics">
         <figure class="plate" style="margin:0"><a href="https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates" target="_blank" rel="noreferrer" aria-label="Freight pinch points plate in computational_Logistics"><img src="https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/01-freight-pinch-points.png" alt="Molde freight pinch points plate" loading="lazy"><figcaption><b>Freight pinch points</b>operational intelligence · computational_Logistics ↗</figcaption></a></figure>
@@ -333,6 +393,69 @@
       </div>
     </section>
 
+
+    <section id="cad" class="shell" aria-labelledby="cad-title">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">CAD and workshop plates</div>
+          <h2 id="cad-title">Geometry you can inspect.</h2>
+        </div>
+        <p>The case-picker render exists locally but is not published in the warehouse repository yet, and binary files cannot ride the snapshot push. So the CAD card below is a labelled schematic, not a render. The plates beside it are real published images from computational_Logistics.</p>
+      </div>
+      <div class="cad-grid">
+        <a class="cad-card" href="https://github.com/Astheno-sphere/warehouse-management-research/tree/main/examples/case-picker-30kg" target="_blank" rel="noreferrer" aria-label="Case-picker CAD schematic, open warehouse example">
+          <figure style="margin:0">
+            <svg class="art" viewBox="0 0 640 400" role="img" aria-label="Labelled schematic of the 30 kilogram case-picker: twin mast rails, side clamp, vacuum assist, fork plate, differential base">
+              <rect width="640" height="400" fill="#0a0a0a"/>
+              <g stroke="#3a3a3a" stroke-width="1"><path d="M0 340h640M60 0v400M580 0v400" stroke-dasharray="4 8"/></g>
+              <g fill="none" stroke="#c7a47f" stroke-width="3">
+                <path d="M250 340V70M300 340V70M250 110h50M250 200h50M250 290h50"/>
+                <rect x="205" y="320" width="190" height="28" rx="8"/>
+                <circle cx="245" cy="360" r="16"/><circle cx="355" cy="360" r="16"/>
+                <path d="M300 150h120M300 235h120"/>
+                <rect x="420" y="140" width="110" height="105" rx="4" stroke="#b7c5b0"/>
+                <path d="M420 245h150" stroke="#b7c5b0"/>
+                <path d="M405 155v75M545 155v75" stroke="#d0b490"/>
+                <circle cx="452" cy="128" r="10" stroke="#9fb4c7"/><circle cx="500" cy="128" r="10" stroke="#9fb4c7"/>
+                <path d="M452 138v10M500 138v10" stroke="#9fb4c7"/>
+              </g>
+              <g fill="#aaa9a6" font-family="Inter,system-ui,sans-serif" font-size="15">
+                <text x="70" y="86">twin mast rails</text><text x="70" y="330">differential base</text>
+                <text x="420" y="112">vacuum assist</text><text x="420" y="272">fork plate</text>
+                <text x="438" y="200" fill="#f4f4f2">30 kg case</text>
+                <text x="24" y="250">side clamp pads</text>
+              </g>
+              <g fill="#c7a47f" font-family="Inter,system-ui,sans-serif" font-size="13" letter-spacing="2"><text x="24" y="34">SCHEMATIC · NOT A RENDER</text></g>
+            </svg>
+            <figcaption><span class="tag">Schematic · render not yet published</span><b>30 kg case-picker, 36 parametric parts</b>Clamp safety factor 3.26 · vacuum assist 1.37 · mast deflection 0.10 mm. Rhino geometry written and re-read 36 of 36; Blender render fired locally. Open the spec and generated adapters ↗</figcaption>
+          </figure>
+        </a>
+        <a class="cad-card" href="https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates" target="_blank" rel="noreferrer" aria-label="Where the detour goes plate">
+          <figure style="margin:0">
+            <img class="art" src="https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/plates/02-where-the-detour-goes.png" alt="Molde detour routing plate" loading="lazy">
+            <figcaption><span class="tag">Published plate</span><b>Where the detour goes</b>GIS and logistics evidence from the real Molde road network ↗</figcaption>
+          </figure>
+        </a>
+        <a class="cad-card" href="https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/figures" target="_blank" rel="noreferrer" aria-label="Computational logistics toolchain figure">
+          <figure style="margin:0">
+            <img class="art" style="object-fit:contain;background:#f4f4f2;padding:8px" src="https://raw.githubusercontent.com/Astheno-sphere/computational_Logistics/main/docs/figures/toolchain.svg" alt="Computational logistics toolchain diagram" loading="lazy">
+            <figcaption><span class="tag">Published figure</span><b>Toolchain figure</b>How the logistics models, solvers and plates connect ↗</figcaption>
+          </figure>
+        </a>
+      </div>
+      <div class="adapter-row" aria-label="CAD adapter files">
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/spec.json" target="_blank" rel="noreferrer">spec.json ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_cadquery.py" target="_blank" rel="noreferrer">CadQuery ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_blender.py" target="_blank" rel="noreferrer">Blender build ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/datatree.json" target="_blank" rel="noreferrer">Grasshopper data tree ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/robot_base.fs" target="_blank" rel="noreferrer">Onshape FeatureScript ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_base.bas" target="_blank" rel="noreferrer">SolidWorks VBA ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/mast_static.apdl" target="_blank" rel="noreferrer">Ansys APDL ↗</a>
+        <a class="pill" href="https://github.com/Astheno-sphere/warehouse-management-research/blob/main/docs/robot-v2.md" target="_blank" rel="noreferrer">Robot v2 gate numbers ↗</a>
+      </div>
+      <p class="honest-note">Missing and named: no CAD render image and no native drawing file is hosted in the public repositories today. The render and the Rhino file exist locally. They join this page when a binary publishing route is used, not by pretending the schematic is the render.</p>
+    </section>
+
     <section id="evidence" class="shell" aria-labelledby="evidence-title">
       <div class="section-head">
         <div>
@@ -344,7 +467,7 @@
       <div class="tool-controls">
         <label>
           <span class="eyebrow" style="display:block;margin-bottom:8px">Search evidence, tool, repo or status</span>
-          <input id="search" class="search" type="search" placeholder="Search tool, system, repository or status" autocomplete="off">
+          <input id="search" class="search" type="search" placeholder="Search tool, system, repository or status  ( / )" autocomplete="off">
         </label>
         <div>
           <span class="eyebrow" style="display:block;margin-bottom:8px">Filter</span>
@@ -360,6 +483,7 @@
         </div>
       </div>
       <p class="result-count" id="result-count" aria-live="polite"></p>
+      <p class="honest-note" style="margin:0 0 12px">Press <kbd>/</kbd> to search. Press <kbd>Esc</kbd> to clear.</p>
       <div class="evidence-list" id="tool-list"></div>
       <div class="empty" id="empty">No evidence rows match this view.</div>
     </section>
@@ -395,6 +519,22 @@
       </div>
     </section>
 
+
+    <section id="portfolio-pdf" class="shell" aria-labelledby="pdf-title">
+      <div class="pdf-card">
+        <div>
+          <div class="eyebrow">Portfolio PDF</div>
+          <h2 id="pdf-title">The documented work, as a PDF.</h2>
+          <p>The portfolio PDF with workshop photos, models and architecture is not hosted as a direct download in this repository. It travels as an application attachment. Request it here and it arrives with the CV, or read the portfolio page first. This placeholder stays honest until a hosted PDF exists.</p>
+        </div>
+        <div class="pdf-actions">
+          <a class="primary" href="mailto:arshad.a.abbasia@himolde.no?subject=Portef%C3%B8lje%20PDF%20og%20CV"><span>Request portfolio PDF and CV</span><span aria-hidden="true">↗</span></a>
+          <a href="index.html"><span>Open the portfolio page</span><span aria-hidden="true">→</span></a>
+          <a href="mailto:arshad.a.abbasia@himolde.no"><span>Contact directly</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <section id="principle" class="principle">
       <div class="shell">
         <div class="eyebrow">Architecture principle</div>
@@ -411,9 +551,15 @@
         <a href="https://github.com/Astheno-sphere" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer">Warehouse study</a>
         <a href="https://github.com/Astheno-sphere/computational_Logistics" target="_blank" rel="noreferrer">Computational logistics</a>
+        <a href="https://orcid.org/0000-0001-9461-9442" target="_blank" rel="noreferrer">ORCID</a>
+        <a href="https://doi.org/10.5281/zenodo.23819274" target="_blank" rel="noreferrer">Zenodo</a>
+        <a href="https://www.linkedin.com/in/arshad-abbasiaa/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="#portfolio-pdf">Portfolio PDF</a>
       </div>
     </div>
   </footer>
+
+  <a class="back-top" id="back-top" href="#top" aria-label="Back to top">↑</a>
 
   <script>
     const rows = [
@@ -520,6 +666,21 @@
       setGroup("all",false);
     });
     render();
+  
+    const shareBtn=document.getElementById("share-link");
+    if(shareBtn)shareBtn.addEventListener("click",async()=>{
+      const url=location.href;
+      try{await navigator.clipboard.writeText(url);shareBtn.textContent="Link copied";}
+      catch(e){shareBtn.textContent=url;}
+      setTimeout(()=>{shareBtn.textContent="Copy page link";},2600);
+    });
+    const backTop=document.getElementById("back-top");
+    addEventListener("scroll",()=>{if(backTop)backTop.classList.toggle("show",scrollY>700);},{passive:true});
+    document.addEventListener("keydown",e=>{
+      const tag=(e.target&&e.target.tagName)||"";
+      if(e.key==="/"&&tag!=="INPUT"&&tag!=="TEXTAREA"){e.preventDefault();search.focus();search.select();}
+      if(e.key==="Escape"&&document.activeElement===search){search.value="";query="";render();search.blur();}
+    });
   </script>
 </body>
 </html>
