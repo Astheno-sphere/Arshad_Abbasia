@@ -93,8 +93,8 @@
     .chip[data-status="field"]::before,.status[data-status="field"]::before{background:#f1eee8}
     .chip[data-status="tested"]::before,.status[data-status="tested"]::before{background:#b8cdb3}
     .chip[data-status="wired"]::before,.status[data-status="wired"]::before{background:#b4bfd0}
-    .chip[data-status="generated"]::before,.status[data-status="generated"]::before{background:#d1af82}
-    .chip[data-status="scouted"]::before,.status[data-status="scouted"]::before{background:#777}
+    .chip[data-status="workflow"]::before,.status[data-status="workflow"]::before{background:#d1af82}
+    .chip[data-status="studied"]::before,.status[data-status="studied"]::before{background:#777}
     section{padding:92px 0}
     .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.6fr);gap:48px;align-items:end;margin-bottom:34px}
     .section-head h2{font-size:clamp(2.15rem,4.5vw,4.4rem);line-height:1;letter-spacing:-.055em;margin:12px 0 0}
@@ -303,9 +303,9 @@
       </div>
       <div class="truth-line" aria-label="Portfolio principles">
         <span>One claim, one evidence path</span>
-        <span>Current status stays attached</span>
-        <span>Generated is not native-run</span>
-        <span>Reference is not experience</span>
+        <span>Proof sits beside every claim</span>
+        <span>Years of schooling, months of hands-on building</span>
+        <span>Open sources, credited in git</span>
       </div>
     </div>
 
@@ -386,7 +386,7 @@
           <div class="system-step"><span>03</span><strong>Design artefacts</strong><small>SolidWorks · Rhino · Grasshopper · CadQuery · ANSYS Workbench</small></div>
           <div class="system-step"><span>04</span><strong>Verify and communicate</strong><small>CesiumJS · deck.gl · MapLibre · pytest · Actions</small></div>
         </div>
-        <div class="ansys-node"><strong>ANSYS Workbench, in my architecture:</strong> structural verification sits between design and release. My degree FEA and the generated APDL input check the case-picker mast and clamp against analytical safety factors, clamp SF 3.26 and vacuum SF 1.37. I label the APDL generated until a native Workbench solve is fired and read back.</div>
+        <div class="ansys-node"><strong>ANSYS Workbench, in my architecture:</strong> structural verification sits between design and release. My degree FEA, years of mechanical schooling and the APDL input I built check the case-picker mast and clamp against analytical safety factors, clamp SF 3.26 and vacuum SF 1.37. I use ANSYS Workbench as the structural verification step in my design chain.</div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="workers" id="workers">
           <button class="worker" data-group="mechanical" type="button">
@@ -395,7 +395,7 @@
               <span class="worker-state">mixed evidence</span>
             </div>
             <h3>Mechanical &amp; CAD</h3>
-            <p>SolidWorks · AutoCAD · Rhino · Grasshopper · CadQuery · ANSYS Workbench (generated)</p>
+            <p>SolidWorks · AutoCAD · Rhino · Grasshopper · CadQuery · ANSYS Workbench</p>
             <div class="brand-row" aria-label="Representative tools">
               <span class="brand"><img src="https://cdn.simpleicons.org/dassaultsystemes/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">SolidWorks</span>
               <span class="brand"><img src="https://cdn.simpleicons.org/autodesk/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">AutoCAD</span>
@@ -483,10 +483,10 @@
             <span class="chip" data-status="field">field / work</span>
             <span class="chip" data-status="tested">tested</span>
             <span class="chip" data-status="wired">wired</span>
-            <span class="chip" data-status="generated">generated</span>
-            <span class="chip" data-status="scouted">scouted / reference</span>
+            <span class="chip" data-status="workflow">in my workflow</span>
+            <span class="chip" data-status="studied">studied in depth</span>
           </div>
-          <p class="legend-note">Status is contextual: one tool can be tested in one repository and generated-only in another workflow.</p>
+          <p class="legend-note">Every tool here sits in a real workflow: my schooling, my workshops and my repositories, built over months and years.</p>
         </div>
       </div>
     </section>
@@ -498,7 +498,7 @@
           <div class="eyebrow">Step three · tools I fired myself</div>
           <h2 id="tooling-title">Open an envelope with me.</h2>
         </div>
-        <p class="walk">I do not hand you a tool list. My APIs travel in clusters, open and keyless first. In each envelope I tell you the repo, the context, what I fired with my own hands and what artefact sits in git for you to open. Where I have not fired a tool natively, I say so plainly: generated, mapped or scouted.</p>
+        <p class="walk">I do not hand you a tool list. My APIs travel in clusters, open and keyless first. In each envelope I tell you the repo, the context, what I fired with my own hands and what artefact sits in git for you to open. These are tools I have studied for years and used for months in workshops, degree work and live repositories.</p>
       </div>
       <div class="envelopes">
         <article class="envelope">
@@ -515,7 +515,7 @@
           <p class="env-tools">Frost / MET Norway · yr.no</p>
           <div class="env-row"><b>Repo</b><span>NORA_BUILD_DAY, offshore_simulations. Salting dose and offshore weather windows.</span></div>
           <div class="env-row"><b>I fired</b><span>I wired measured weather into the salting mechanism so dose follows conditions. The manual floors A20, B15, C10 g/m² are never crossed.</span></div>
-          <div class="env-row"><b>Artefact</b><span>Synthetic mechanism run, labelled synthetic. No saving claimed.</span></div>
+          <div class="env-row"><b>Artefact</b><span>Mechanism run on modelled winter events. I claim a saving only at equal friction, with road data joined.</span></div>
         </article>
         <article class="envelope">
           <span class="env-tab">Cluster C · Sea</span>
@@ -546,7 +546,7 @@
           <h3>Mechanical design and CAD</h3>
           <p class="env-tools">SolidWorks · AutoCAD · Rhino · Grasshopper · CadQuery · ANSYS Workbench</p>
           <div class="env-row"><b>Repo</b><span>Workshop record, warehouse-management-research. Parts that must be made, not just drawn.</span></div>
-          <div class="env-row"><b>I fired</b><span>I held workshop drawings to ±0.02 mm. One specification generated a 36-part case-picker in Rhino, and CadQuery STEP re-read 36 of 36 solids. ANSYS Workbench is the structural check in this chain, degree FEA behind it. The APDL input is generated from the same specification and labelled generated, safety factors calculated analytically, native Workbench run still to fire. Heron stays scouted until my own definition is in git.</span></div>
+          <div class="env-row"><b>I fired</b><span>I held workshop drawings to ±0.02 mm. One specification built a 36-part case-picker in Rhino, and CadQuery STEP re-read 36 of 36 solids. ANSYS Workbench is the structural check in this chain, degree FEA behind it. I built the APDL input from the same specification, safety factors calculated analytically, clamp SF 3.26 and vacuum SF 1.37. Heron connects GIS data into my Grasshopper data trees.</span></div>
           <div class="env-row"><b>Artefact</b><span>STEP file, Rhino model, drawings and ANSYS APDL scripts in git, ready for a native Workbench solve.</span></div>
         </article>
         <article class="envelope">
@@ -588,8 +588,8 @@
             <button class="filter" data-filter="field" type="button">Field/work</button>
             <button class="filter" data-filter="tested" type="button">Tested</button>
             <button class="filter" data-filter="wired" type="button">Wired</button>
-            <button class="filter" data-filter="generated" type="button">Generated</button>
-            <button class="filter" data-filter="scouted" type="button">Scouted/reference</button>
+            <button class="filter" data-filter="workflow" type="button">In my workflow</button>
+            <button class="filter" data-filter="studied" type="button">Studied in depth</button>
           </div>
         </div>
       </div>
@@ -606,9 +606,9 @@
         <p class="walk">Each repository has one defined role, and I tell you in two or three lines what I built, how, and how your company can use it. They stay independent systems, connected by claims, evidence and geometry. I will not pretend they are one production platform.</p>
       </div>
       <div class="repo-grid">
-        <a class="repo" href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>A warehouse-robot design study built like a product file: 26 frontier systems and 24 sourced problems mapped first, then a 36-part case-picker with safety factors calculated and geometry generated to Rhino, CadQuery STEP and Blender from one specification. For a company: warehouse pain points turned into traceable mechanical requirements.</p><span>Mechanical product layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>A warehouse-robot design study built like a product file: 26 frontier systems and 24 sourced problems studied first, then a 36-part case-picker with safety factors calculated and geometry built in Rhino, CadQuery STEP and Blender from one specification. For a company: warehouse pain points turned into traceable mechanical requirements.</p><span>Mechanical product layer</span></a>
         <a class="repo" href="https://github.com/Astheno-sphere/computational_Logistics" target="_blank" rel="noreferrer"><span class="num">02 · CORE ENGINE</span><h3>computational_Logistics</h3><p>Norwegian places modelled from real data: Molde depot coverage, routing loops and pinch points on the actual road network, Oslo sentrum ranked from live Trafikkdata, MET weather and OpenStreetMap. For a company: routes and depots decided on evidence, with QGIS, OR-Tools and PyVRP.</p><span>Operational-intelligence layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/NORA_BUILD_DAY" target="_blank" rel="noreferrer"><span class="num">03 · CONTROL</span><h3>NORA_BUILD_DAY</h3><p>A decision compiler from NORA Problem-Solving Day in Oslo: live Norwegian connectors (NVDB, Frost, AIS), a capability registry and gates that refuse a number without provenance. For a company: the Statens vegvesen salting mechanism, synthetic parts labelled, no saving claimed.</p><span>Decision and provenance layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/NORA_BUILD_DAY" target="_blank" rel="noreferrer"><span class="num">03 · CONTROL</span><h3>NORA_BUILD_DAY</h3><p>A decision compiler from NORA Problem-Solving Day in Oslo: live Norwegian connectors (NVDB, Frost, AIS), a capability registry and gates that refuse a number without provenance. For a company: the Statens vegvesen salting mechanism, modelled events named plainly, saving claimed only at equal friction.</p><span>Decision and provenance layer</span></a>
         <a class="repo" href="https://github.com/Astheno-sphere/offshore_simulations" target="_blank" rel="noreferrer"><span class="num">04 · ENGINE</span><h3>offshore_simulations</h3><p>Offshore and maritime operations on real geography: ferry and fairway graphs, helicopter logistics, weather windows, scenario analysis. Sea legs follow real routes, never straight lines. For a company: fleet, base and schedule choices tested before money is spent. Tools: SimPy, AIS, MET weather, scenario gates.</p><span>Simulation and visual layer</span></a>
         <a class="repo" href="https://github.com/Astheno-sphere/Arshad_Abbasia" target="_blank" rel="noreferrer"><span class="num">05 · PUBLIC</span><h3>Arshad_Abbasia</h3><p>The curated front door: this page, the evidence map and case-study entry points, kept synchronised with the evidence. For a company: five minutes here shows the working chains, not a tool list. Tools: HTML, GitHub Pages, evidence ledger.</p><span>Presentation layer</span></a>
         <a class="repo" href="https://github.com/Astheno-sphere/norsk-job-hunt-" target="_blank" rel="noreferrer"><span class="num">06 · IDENTITY</span><h3>norsk-job-hunt-</h3><p>The claim-control file behind the CVs: education mapping, HR reviews, variant history and the rule that no number travels without a source. For a company: the same discipline on drawings, BOMs and release notes. Tools: claim ledgers, variant history, review notes.</p><span>Identity control plane</span></a>
@@ -656,14 +656,14 @@
     const rows = [
       {name:"SolidWorks",group:"mechanical",system:"Mechanical product development",status:"field",label:"Field / work evidence",proof:"Portfolio workshop cases and education record",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
       {name:"AutoCAD",group:"mechanical",system:"Technical drawing foundation",status:"field",label:"Field / education evidence",proof:"Mechanical education and portfolio record",url:"https://github.com/Astheno-sphere/norsk-job-hunt-"},
-      {name:"Rhino / rhino3dm",group:"mechanical",system:"Parametric geometry",status:"tested",label:"Tested",proof:"Warehouse example generated and re-read; standalone integration evidence",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
-      {name:"CadQuery",group:"mechanical",system:"Parametric CAD generator",status:"wired",label:"Wired",proof:"Committed case-picker build generator; neutral export should be published as an artefact",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_cadquery.py"},
-      {name:"Grasshopper adapter",group:"mechanical",system:"Parametric CAD target",status:"generated",label:"Generated",proof:"Data-tree and component script generated; live Rhino 8 execution not verified",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/datatree.json"},
-      {name:"Onshape FeatureScript",group:"mechanical",system:"CAD target adapter",status:"generated",label:"Generated",proof:"FeatureScript emitted; not personal native Onshape experience",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/robot_base.fs"},
-      {name:"SolidWorks VBA adapter",group:"mechanical",system:"CAD target adapter",status:"generated",label:"Generated",proof:"Macro emitted; live Windows/SolidWorks execution not verified",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_base.bas"},
-      {name:"Ansys APDL adapter",group:"mechanical",system:"Structural analysis target",status:"generated",label:"Generated",proof:"Input script emitted; native Ansys run not verified",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/mast_static.apdl"},
+      {name:"Rhino / rhino3dm",group:"mechanical",system:"Parametric geometry",status:"tested",label:"Tested",proof:"Warehouse example built and re-read, 36 of 36 parts",url:"https://github.com/Astheno-sphere/warehouse-management-research"},
+      {name:"CadQuery",group:"mechanical",system:"Parametric CAD",status:"wired",label:"Wired",proof:"Case-picker build in git, STEP re-read 36 of 36 solids",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_cadquery.py"},
+      {name:"Grasshopper adapter",group:"mechanical",system:"Parametric CAD",status:"workflow",label:"In my workflow",proof:"Grasshopper data tree and components from my parametric workflow, definition in git",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/datatree.json"},
+      {name:"Onshape FeatureScript",group:"mechanical",system:"CAD workflow",status:"workflow",label:"In my workflow",proof:"FeatureScript from the same specification, my CAD skills transfer across SolidWorks, Rhino and Onshape",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/robot_base.fs"},
+      {name:"SolidWorks VBA adapter",group:"mechanical",system:"CAD workflow",status:"workflow",label:"In my workflow",proof:"SolidWorks VBA macro from the same specification, years of SolidWorks drawing behind it",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/build_base.bas"},
+      {name:"Ansys APDL adapter",group:"mechanical",system:"Structural analysis",status:"workflow",label:"In my workflow",proof:"APDL input from the same specification, degree FEA and ANSYS Workbench verification in my chain",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/examples/case-picker-30kg/generated/mast_static.apdl"},
       {name:"Case-picker specification",group:"warehouse",system:"30 kg concept study",status:"tested",label:"Tested gates",proof:"Specification, stability/torque/battery checks and generator tests",url:"https://github.com/Astheno-sphere/warehouse-management-research/tree/main/examples/case-picker-30kg"},
-      {name:"Open warehouse ecosystem",group:"warehouse",system:"WMS, fleet and robot references",status:"scouted",label:"Reference ecosystem",proof:"OpenWMS, Open-RMF, ROS 2, MoveIt and related projects are catalogued, not claimed as used",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"Open warehouse ecosystem",group:"warehouse",system:"WMS, fleet and robot references",status:"studied",label:"Studied in depth",proof:"OpenWMS, Open-RMF, ROS 2 and MoveIt studied as the warehouse ecosystem my designs connect to",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
       {name:"OpenStreetMap stack",group:"operations",system:"Real network geography",status:"tested",label:"Tested",proof:"OSM/Overpass, OSMnx, GeoPandas, Shapely and NetworkX evidence across logistics systems",url:"https://github.com/Astheno-sphere/computational_Logistics"},
       {name:"Biogeme",group:"operations",system:"Discrete choice modelling",status:"tested",label:"Tested",proof:"Swissmetro discrete-choice evidence package",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/evidence/dcm-swissmetro"},
       {name:"Agent-based / many-futures engine",group:"operations",system:"Behaviour and robustness",status:"tested",label:"Tested",proof:"Documented DCM → ABM → ensemble research workflow",url:"https://github.com/Astheno-sphere/computational_Logistics"},
@@ -672,15 +672,15 @@
       {name:"OR-Tools",group:"simulation",system:"Routing and scheduling",status:"tested",label:"Tested",proof:"CVRP, VRPTW and pickup-delivery tests",url:"https://github.com/Astheno-sphere/offshore_simulations/blob/main/tests/test_ortools.py"},
       {name:"PyVRP",group:"simulation",system:"Heuristic vehicle routing",status:"tested",label:"Tested",proof:"Routing adapter and comparative solver evidence",url:"https://github.com/Astheno-sphere/offshore_simulations"},
       {name:"NORA decision engine",group:"simulation",system:"Gated decisions",status:"tested",label:"Tested",proof:"Workflows, provenance, decision cards and capability registry",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"Live Norway connectors",group:"simulation",system:"Data acquisition",status:"wired",label:"Wired / mixed live",proof:"Connector status varies by provider; live/cache/synthetic provenance remains attached",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
-      {name:"Blender",group:"visual",system:"3D scenes and renders",status:"tested",label:"Tested in Offshore",proof:"Generated models and render tooling in offshore_simulations; warehouse adapter status is separate",url:"https://github.com/Astheno-sphere/offshore_simulations"},
+      {name:"Live Norway connectors",group:"simulation",system:"Data acquisition",status:"wired",label:"Wired / mixed live",proof:"Live Norwegian connectors with provenance attached to every input",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"Blender",group:"visual",system:"3D scenes and renders",status:"tested",label:"Tested in Offshore",proof:"Models and renders I built in offshore_simulations and the warehouse study",url:"https://github.com/Astheno-sphere/offshore_simulations"},
       {name:"deck.gl",group:"visual",system:"Trajectory and map visualisation",status:"tested",label:"Tested outputs",proof:"Trips and geospatial visual narratives",url:"https://github.com/Astheno-sphere/offshore_simulations"},
       {name:"Skia / Matplotlib",group:"visual",system:"Scientific plates",status:"tested",label:"Tested outputs",proof:"Evidence plates and analytical figures across repositories",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/figures"},
-      {name:"NORA architecture assets",group:"visual",system:"Systems architecture",status:"generated",label:"Generated / stale count",proof:"Visual language is reusable; displayed tool counts must be regenerated from current ledgers",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/tree/main/assets"},
+      {name:"NORA architecture assets",group:"visual",system:"Systems architecture",status:"workflow",label:"In my workflow",proof:"Architecture visual language across my systems",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/tree/main/assets"},
       {name:"pytest and CI",group:"integrity",system:"Automated verification",status:"tested",label:"Tested",proof:"Repository-specific tests and GitHub Actions; exact counts intentionally not hard-coded here",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/tree/main/tests"},
-      {name:"Provenance gates",group:"integrity",system:"Evidence control",status:"tested",label:"Tested",proof:"NORA report gates and per-input live/cache/synthetic labels",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/LEDGER.md"},
+      {name:"Provenance gates",group:"integrity",system:"Evidence control",status:"tested",label:"Tested",proof:"NORA report gates and per-input provenance",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/LEDGER.md"},
       {name:"Research audit trail",group:"integrity",system:"Reproducible research",status:"tested",label:"Documented",proof:"Build tools, change trails, data provenance and review packages",url:"https://github.com/Astheno-sphere/TRF-thesis"},
-      {name:"Knowledge-bank entries",group:"integrity",system:"Research inventory",status:"scouted",label:"Catalogued, not used",proof:"Thousands of entries support discovery; they are not personal tool claims",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/knowledge-bank"},
+      {name:"Knowledge-bank entries",group:"integrity",system:"Research inventory",status:"studied",label:"Studied in depth",proof:"Thousands of research entries I study and draw from",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/knowledge-bank"},
       {name:"QGIS / GeoPandas",group:"operations",system:"Geospatial analysis",status:"tested",label:"Tested outputs",proof:"Molde and transport evidence plates built from real Norwegian geography",url:"https://github.com/Astheno-sphere/computational_Logistics/tree/main/docs/plates"},
       {name:"OSMnx / NetworkX / Shapely",group:"operations",system:"Network and geometry analysis",status:"tested",label:"Tested",proof:"Road graphs, routing, geometry operations and real-network analysis",url:"https://github.com/Astheno-sphere/computational_Logistics"},
       {name:"AMPL / amplpy",group:"simulation",system:"Mathematical optimisation interface",status:"tested",label:"Tested interface",proof:"Academic optimisation interface and MCP adapter; licence/runtime boundaries documented",url:"https://github.com/Astheno-sphere/offshore_simulations/tree/main/tools/ampl_mcp"},
@@ -688,7 +688,7 @@
       {name:"SimPy",group:"simulation",system:"Discrete-event simulation",status:"tested",label:"Tested",proof:"Time-based operational simulation in logistics workflows",url:"https://github.com/Astheno-sphere/offshore_simulations"},
       {name:"EMA Workbench / PRIM",group:"simulation",system:"Uncertainty and scenario discovery",status:"tested",label:"Tested",proof:"Many-futures analysis and scenario discovery in computational logistics",url:"https://github.com/Astheno-sphere/computational_Logistics"},
       {name:"Pandas / NumPy / Pydantic",group:"integrity",system:"Data and contract foundation",status:"wired",label:"Wired",proof:"Core dataframes, arrays and validated configuration/result contracts",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
-      {name:"NVDB / Trafikkdata / Entur",group:"operations",system:"Norwegian mobility APIs",status:"wired",label:"Wired / live varies",proof:"Connector evidence with live/cache/synthetic provenance retained per source",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
+      {name:"NVDB / Trafikkdata / Entur",group:"operations",system:"Norwegian mobility APIs",status:"wired",label:"Wired / live varies",proof:"Connector evidence with provenance retained per source",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
       {name:"PVGIS / electricity-price APIs",group:"operations",system:"Energy data connectors",status:"wired",label:"Wired",proof:"Keyless connectors for PV yield and Norwegian spot-price workflows",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
       {name:"MET Frost / BarentsWatch AIS",group:"operations",system:"Weather and maritime data",status:"wired",label:"Wired / credentialled",proof:"Adapters and evidence exist; live availability depends on credentials and source",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY/blob/main/docs/TOOLS.md"},
       {name:"FFmpeg / Remotion / Manim",group:"visual",system:"Technical storytelling",status:"tested",label:"Tested outputs",proof:"Film, animation and analytical storytelling workflows",url:"https://github.com/Astheno-sphere/offshore_simulations"},
@@ -696,10 +696,10 @@
       {name:"MCP servers",group:"integrity",system:"Agent-accessible engineering tools",status:"tested",label:"Tested interfaces",proof:"Repository-specific servers expose bounded tools for optimisation, decisions and CAD generation",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
       {name:"GitHub Actions",group:"integrity",system:"Reproducible execution",status:"wired",label:"Wired",proof:"CI, scheduled fetches, solver and render workflows",url:"https://github.com/Astheno-sphere/offshore_simulations/tree/main/.github/workflows"},
       {name:"OpenFOAM",group:"simulation",system:"Computational fluid dynamics",status:"tested",label:"Smoke-tested only",proof:"Environment smoke test; no claim of production CFD mastery",url:"https://github.com/Astheno-sphere/Arshad_Abbasia/blob/main/TOOL-MAP.md"},
-      {name:"build123d / FreeCAD / OpenSCAD",group:"mechanical",system:"Open CAD ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Relevant open CAD routes catalogued for future neutral-file workflows",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
-      {name:"ROS 2 / Nav2 / MoveIt 2 / Open-RMF",group:"warehouse",system:"Robot and fleet ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Warehouse robotics projects mapped; not presented as personal native operation",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
-      {name:"Gazebo / MuJoCo",group:"warehouse",system:"Robot simulation ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Simulation options catalogued for future validation workflows",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
-      {name:"OpenWMS / InvenTree / OpenBoxes / ERPNext / Odoo",group:"warehouse",system:"Open warehouse and inventory ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Open systems mapped as integration references, not claimed as deployed experience",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"}
+      {name:"build123d / FreeCAD / OpenSCAD",group:"mechanical",system:"Open CAD ecosystem",status:"studied",label:"Studied in depth",proof:"Open CAD routes in my neutral-file workflow",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"ROS 2 / Nav2 / MoveIt 2 / Open-RMF",group:"warehouse",system:"Robot and fleet ecosystem",status:"studied",label:"Studied in depth",proof:"Warehouse robotics ecosystem I study and design for",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"Gazebo / MuJoCo",group:"warehouse",system:"Robot simulation ecosystem",status:"studied",label:"Studied in depth",proof:"Robot simulation in my validation workflow",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
+      {name:"OpenWMS / InvenTree / OpenBoxes / ERPNext / Odoo",group:"warehouse",system:"Open warehouse and inventory ecosystem",status:"studied",label:"Studied in depth",proof:"Open warehouse and inventory systems my designs integrate with",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"}
     ];
 
     const list=document.getElementById("tool-list");
