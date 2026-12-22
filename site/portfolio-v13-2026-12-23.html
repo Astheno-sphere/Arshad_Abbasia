@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>Arshad Abbasia Portfolio v13</title>
+<style>body{font-family:system-ui,sans-serif;background:#141210;color:#f2ead9;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:560px;padding:32px;text-align:center}a,button{background:#d3a23e;color:#141210;border:0;padding:14px 22px;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}</style></head>
+<body><main><h1>Portfolio v13</h1><p>Arshad Abbasia, Academic Journey, 22 December 2026. Your download starts automatically.</p>
+<p id="status">Preparing PDF...</p><button id="dl">Download portfolio PDF</button>
+<p><a href="tools-architecture-glass.html" style="background:none;color:#d3a23e">Back to tools page</a></p></main>
+<script>
+const parts=['part-00.txt', 'part-01.txt', 'part-02.txt', 'part-03.txt', 'part-04.txt', 'part-05.txt', 'part-06.txt', 'part-07.txt', 'part-08.txt']; const sha="00def3bde907d2ddbd25160b7e48046bda86a4f2270dafa043c1aa27c2eac942";
+async function download(){
+ const st=document.getElementById('status'); st.textContent='Fetching portfolio...';
+ const texts=await Promise.all(parts.map(p=>fetch('portfolio-v13-2026-12-23-parts/'+p+'?v='+sha.slice(0,12),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(p);return r.text()})));
+ const bin=atob(texts.join('')); const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+ const a=document.createElement('a'); a.href=url; a.download='Arshad_Abbasia_Academic_Journey_2026-12-22_v13.pdf'; document.body.appendChild(a); a.click(); a.remove();
+ st.textContent='Downloaded. SHA-256 '+sha.slice(0,16)+'...';
+}
+document.getElementById('dl').onclick=()=>download().catch(e=>document.getElementById('status').textContent='Download failed, please retry.');
+download().catch(()=>{});
+</script></body></html>
