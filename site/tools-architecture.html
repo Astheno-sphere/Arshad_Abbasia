@@ -72,6 +72,18 @@
     .worker h3{font-size:1.18rem;margin:22px 0 6px;letter-spacing:-.025em}
     .worker p{margin:0;color:var(--muted)}
     .worker small{display:block;color:#757571;margin-top:10px}
+
+    .system-chain{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0 6px}
+    .system-step{position:relative;border:1px solid var(--line);background:#090909;border-radius:12px;padding:16px;min-width:0}
+    .system-step span{display:block;color:var(--accent);font-size:.68rem;letter-spacing:.12em;margin-bottom:8px}
+    .system-step strong{display:block;font-size:.92rem;margin-bottom:5px}
+    .system-step small{display:block;color:var(--quiet);font-size:.73rem;line-height:1.35}
+    .system-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;z-index:2;color:var(--accent);background:#050505;padding:2px}
+    .brand-row{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}
+    .brand{display:inline-flex;align-items:center;gap:6px;min-height:30px;border:1px solid #303030;border-radius:999px;padding:5px 9px;color:#d7d4cd;font-size:.7rem;line-height:1}
+    .brand img{width:15px;height:15px;object-fit:contain;opacity:.92}
+    .worker small b{color:var(--accent);font-weight:600}
+    .worker:focus-visible,.filter:focus-visible,.hero-actions a:focus-visible,.repo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .evidence-base{text-align:center;padding:2px 16px 4px}
     .evidence-base h3{font-size:1.35rem;margin:8px 0 8px}
     .evidence-base p{margin:0;color:var(--muted)}
@@ -121,12 +133,12 @@
     .legend-note{font-size:.82rem;color:var(--quiet);margin-top:18px;text-align:center}
     @media(max-width:850px){
       .fit-grid{grid-template-columns:1fr}.journey{grid-template-columns:1fr 1fr}.journey-step:nth-child(2)::after{display:none}
-      nav{display:none}.hero{padding-top:72px}.hero-grid,.section-head{grid-template-columns:1fr}.hero-note{max-width:600px}
+      .site-head .shell{align-items:center;gap:14px}.site-head nav{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;gap:16px;padding:4px 0}.site-head nav::-webkit-scrollbar{display:none}.site-head nav a{white-space:nowrap;font-size:.74rem;min-height:36px;display:flex;align-items:center}.brand{flex:0 0 auto}.hero{padding-top:72px}.hero-grid,.section-head{grid-template-columns:1fr}.hero-note{max-width:600px}.system-chain{grid-template-columns:1fr 1fr}.system-step:nth-child(2)::after{display:none}
       .tool-controls{grid-template-columns:1fr}.filters{justify-content:flex-start}
       .tool-row{grid-template-columns:1fr 1fr}.tool-proof{grid-column:1/-1}.repo-grid{grid-template-columns:1fr 1fr}
     }
     @media(max-width:600px){
-      .journey{grid-template-columns:1fr}.journey-step::after{display:none}.hero-actions a{width:100%}
+      .site-head .shell{width:min(calc(100% - 20px),var(--max));display:block}.brand{margin-bottom:8px}.site-head nav{width:100%;padding-bottom:2px}.journey{grid-template-columns:1fr}.journey-step::after{display:none}.system-chain{grid-template-columns:1fr}.system-step::after{display:none}.hero-actions a{width:100%}
       .shell{width:min(calc(100% - 24px),var(--max))}.workers,.repo-grid{grid-template-columns:1fr}
       .architecture{padding:20px 14px}.worker{min-height:148px}.tool-row{grid-template-columns:1fr;gap:7px}.tool-proof{grid-column:auto}
       .footer .shell{display:block}.footer-links{margin-top:24px}
@@ -145,7 +157,7 @@
       </a>
       <nav aria-label="Primary navigation">
         <a href="#fit">Where I fit</a>
-        <a href="#architecture">Architecture</a>
+        <a href="#architecture">Capability systems</a>
         <a href="#evidence">Evidence</a>
         <a href="#repositories">Repositories</a>
         <a href="#principle">Method</a>
@@ -159,15 +171,15 @@
         <div>
           <div class="eyebrow">Mechanical product development · systems thinking</div>
           <h1>The machine and the system it must survive.</h1>
-          <p class="lede">A traceable architecture connecting mechanical design, warehouse requirements, operational intelligence, simulation and research evidence—without presenting catalogued tools as personal experience.</p>
+          <p class="lede">Welcome. I am Arshad, a mechanical engineer who connects the machine to the system around it. These repositories show working chains, not a software list: real operating context becomes models, models become product requirements, and requirements become traceable engineering artefacts.</p>
           <div class="hero-actions">
             <a class="primary-action" href="https://muse.ai/files/1328517173678885/1509967967729542/0oc3jhkei7hhqkz18kjydtt2/Arshad_Abbasia_Portefolje.pdf" target="_blank" rel="noreferrer">View portfolio PDF</a>
             <a class="secondary-action" href="#fit">See where I contribute</a>
           </div>
         </div>
         <aside class="hero-note">
-          <strong>How to read this page</strong>
-          <p>Start with the six systems. Open one to filter the evidence ledger. Every capability carries a status, source repository and limitation.</p>
+          <strong>Choose a capability system</strong>
+          <p>Each cluster explains what I built, how a company can use it and where the proof lives. Select a cluster to filter the evidence ledger below.</p>
         </aside>
       </div>
       <div class="truth-line" aria-label="Portfolio principles">
@@ -220,8 +232,14 @@
       <div class="architecture">
         <div class="control">
           <div class="eyebrow">Control plane</div>
-          <h2 id="architecture-title">Identity &amp; Evidence Control Plane</h2>
-          <p>claim ledger · capability registry · provenance · verification dates · publishing rules</p>
+          <h2 id="architecture-title">Six connected capability systems</h2>
+          <p>Built across warehouse research, computational logistics, offshore simulation and NORA. Select any system to inspect its evidence.</p>
+        </div>
+        <div class="system-chain" aria-label="How the systems connect">
+          <div class="system-step"><span>01</span><strong>Observe reality</strong><small>roads, warehouses, weather, movement</small></div>
+          <div class="system-step"><span>02</span><strong>Model decisions</strong><small>networks, scenarios, optimisation</small></div>
+          <div class="system-step"><span>03</span><strong>Design artefacts</strong><small>requirements, geometry, calculations</small></div>
+          <div class="system-step"><span>04</span><strong>Verify and communicate</strong><small>tests, provenance, twins, reports</small></div>
         </div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="workers" id="workers">
@@ -232,7 +250,12 @@
             </div>
             <h3>Mechanical &amp; CAD</h3>
             <p>SolidWorks · AutoCAD · Rhino · CadQuery · neutral CAD</p>
-            <small>work evidence, tested geometry and generated adapters kept separate</small>
+            <div class="brand-row" aria-label="Representative tools">
+              <span class="brand"><img src="https://cdn.simpleicons.org/dassaultsystemes/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">SolidWorks</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/autodesk/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">AutoCAD</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/rhinoceros/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Rhino</span>
+            </div>
+            <small><b>Company value:</b> Turns operational requirements into traceable parts, drawings and neutral geometry.</small>
           </button>
           <button class="worker" data-group="warehouse" type="button">
             <div class="worker-top">
@@ -241,7 +264,12 @@
             </div>
             <h3>Warehouse robotics</h3>
             <p>payload · reach · stability · grip · serviceability</p>
-            <small>operational constraints translated into mechanical requirements</small>
+            <div class="brand-row" aria-label="Representative tools">
+              <span class="brand"><img src="https://cdn.simpleicons.org/ros/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">ROS ecosystem</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/github/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Open systems</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/json/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Specifications</span>
+            </div>
+            <small><b>Company value:</b> Connects payload, reach, stability, grip and serviceability to a buildable concept.</small>
           </button>
           <button class="worker" data-group="operations" type="button">
             <div class="worker-top">
@@ -250,7 +278,12 @@
             </div>
             <h3>Operational intelligence</h3>
             <p>networks · behaviour · routing · uncertainty · geospatial</p>
-            <small>computational_Logistics connects system demand to product requirements</small>
+            <div class="brand-row" aria-label="Representative tools">
+              <span class="brand"><img src="https://cdn.simpleicons.org/qgis/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">QGIS</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/openstreetmap/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">OSM</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/postgresql/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">PostGIS</span>
+            </div>
+            <small><b>Company value:</b> Turns real roads, movement and external data into constraints engineers can design against.</small>
           </button>
           <button class="worker" data-group="simulation" type="button">
             <div class="worker-top">
@@ -259,7 +292,12 @@
             </div>
             <h3>Optimisation &amp; simulation</h3>
             <p>HiGHS · Pyomo · OR-Tools · PyVRP · SimPy</p>
-            <small>exact, heuristic and scenario methods with explicit boundaries</small>
+            <div class="brand-row" aria-label="Representative tools">
+              <span class="brand"><img src="https://cdn.simpleicons.org/python/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Python</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/scipy/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">SciPy</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/numpy/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">NumPy</span>
+            </div>
+            <small><b>Company value:</b> Compares exact, heuristic and many-futures decisions before change reaches the field.</small>
           </button>
           <button class="worker" data-group="visual" type="button">
             <div class="worker-top">
@@ -268,7 +306,12 @@
             </div>
             <h3>Scientific visualisation</h3>
             <p>Blender · deck.gl · Skia · maps · architecture diagrams</p>
-            <small>visuals communicate model results without upgrading their evidence</small>
+            <div class="brand-row" aria-label="Representative tools">
+              <span class="brand"><img src="https://cdn.simpleicons.org/blender/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Blender</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/maplibre/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">MapLibre</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/ffmpeg/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">FFmpeg</span>
+            </div>
+            <small><b>Company value:</b> Makes complex systems inspectable through maps, twins, scenes and evidence plates.</small>
           </button>
           <button class="worker" data-group="integrity" type="button">
             <div class="worker-top">
@@ -277,7 +320,12 @@
             </div>
             <h3>Research integrity</h3>
             <p>tests · provenance · reproducible builds · audit trails</p>
-            <small>NORA, Offshore and TRF keep limitations attached to outputs</small>
+            <div class="brand-row" aria-label="Representative tools">
+              <span class="brand"><img src="https://cdn.simpleicons.org/docker/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Docker</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/githubactions/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Actions</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/pytest/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">pytest</span>
+            </div>
+            <small><b>Company value:</b> Keeps source, status, assumptions and limitations attached to every output.</small>
           </button>
         </div>
         <div class="down" aria-hidden="true">↓</div>
@@ -353,14 +401,14 @@
       <div class="shell">
         <div class="eyebrow">Architecture principle</div>
         <blockquote>Operational models become <em>product requirements</em>. Product requirements become traceable mechanical artefacts.</blockquote>
-        <p>The portfolio is strongest when software and logistics explain better engineering judgement—not when they compete with the mechanical identity.</p>
+        <p>The portfolio is strongest when software and logistics explain better engineering judgement - not when they compete with the mechanical identity.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="shell">
-      <div><strong>Arshad Engineering Systems</strong>Evidence-backed portfolio architecture · updated 21 December 2026</div>
+      <div><strong>Arshad Engineering Systems</strong>Evidence-backed portfolio architecture · updated 22 December 2026</div>
       <div class="footer-links">
         <a href="https://github.com/Astheno-sphere" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer">Warehouse study</a>
