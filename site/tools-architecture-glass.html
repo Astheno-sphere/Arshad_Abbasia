@@ -181,10 +181,47 @@
     .chip,.filter{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
     .primary-action{box-shadow:0 10px 30px rgba(244,244,242,.18)}
     .secondary-action{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal{opacity:1;transform:none}
     .reveal.in{opacity:1;transform:none}
     @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.envelope,.repo,.worker,.fit-card{transition:none}.envelope::before{display:none}}
     @media (max-width:640px){.fit-card,.worker,.envelope,.repo{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+
+    /* glass walkthrough layer v6: stronger glassmorphism, first-person reader guide */
+    html,body{overflow-x:clip}body::before,body::after{content:"";position:fixed;inset:auto;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none}
+    body::before{width:56vw;height:56vw;min-width:420px;min-height:420px;top:-18vw;right:-14vw;background:radial-gradient(circle at 35% 35%,rgba(199,164,127,.34),rgba(199,164,127,.08) 55%,transparent 72%);animation:drift 26s ease-in-out infinite alternate}
+    body::after{width:48vw;height:48vw;min-width:380px;min-height:380px;bottom:-20vw;left:-16vw;background:radial-gradient(circle at 60% 40%,rgba(94,160,158,.30),rgba(94,160,158,.07) 55%,transparent 72%);animation:drift 32s ease-in-out infinite alternate-reverse}
+    @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4vw,3vw,0) scale(1.12)}}
+    .site-head{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(10,10,10,.42));backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+    .mark{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 22px rgba(0,0,0,.45)}
+    nav a{padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:background .3s,border-color .3s,color .3s}
+    nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+    main,footer{position:relative;z-index:1}.hero{position:relative}
+    .hero::before{content:"";position:absolute;inset:40px -6% auto;height:520px;border-radius:50%;background:radial-gradient(ellipse at 30% 20%,rgba(199,164,127,.20),transparent 55%),radial-gradient(ellipse at 78% 10%,rgba(94,160,158,.16),transparent 55%);filter:blur(30px);z-index:-1;pointer-events:none}
+    .lede{color:#dedbd4;text-shadow:0 1px 24px rgba(0,0,0,.6)}
+    .fit-card,.worker,.envelope,.repo,.architecture,.principle,.hero-note,.journey,.evidence-base{
+      background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 42%,rgba(199,164,127,.07) 78%,rgba(94,160,158,.06));
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(28px) saturate(1.65);-webkit-backdrop-filter:blur(28px) saturate(1.65);
+      box-shadow:0 28px 70px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -18px 34px rgba(0,0,0,.28)}
+    .architecture{border-radius:30px}
+    .journey,.evidence-base{border-radius:18px;padding:24px}
+    .system-step{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22)}
+    .system-step::after{background:rgba(20,18,16,.85);border:1px solid rgba(199,164,127,.4);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:.72rem;right:-15px}
+    .chip,.filter,.brand,.status,.env-tab{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+    .filter.active{background:linear-gradient(150deg,rgba(199,164,127,.34),rgba(199,164,127,.14));border-color:rgba(199,164,127,.65);color:#fff}
+    .search{background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.4)}
+    .search:focus{border-color:rgba(199,164,127,.75);box-shadow:0 0 0 3px rgba(199,164,127,.18),0 14px 34px rgba(0,0,0,.4)}
+    .evidence-list{border-top:none;display:grid;gap:10px}
+    .tool-row{background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.15);transition:transform .3s,border-color .3s}
+    .tool-row:hover{transform:translateY(-2px);border-color:rgba(199,164,127,.45)}
+    .truth-line{border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 20px;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+    .primary-action{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(232,220,200,.82));backdrop-filter:blur(12px);box-shadow:0 14px 36px rgba(199,164,127,.28),inset 0 1px 0 #fff}
+    .secondary-action{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+    .envelope:hover,.repo:hover,.worker:hover,.fit-card:hover{transform:translateY(-5px);border-color:rgba(199,164,127,.55);box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 54px rgba(199,164,127,.16),inset 0 1px 0 rgba(255,255,255,.24)}
+    .footer .shell{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+    .walk{color:#cfccc4;max-width:760px}
+    @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}.tool-row{transition:none}}
+    @media (max-width:640px){.fit-card,.worker,.envelope,.repo,.architecture,.journey,.tool-row{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}body::before,body::after{filter:blur(60px)}}
   </style>
 </head>
 <body>
@@ -211,17 +248,17 @@
     <div class="shell hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Mechanical product development · systems thinking</div>
+          <div class="eyebrow">Welcome in · let me walk you through my work</div>
           <h1>The machine and the system it must survive.</h1>
-          <p class="lede">Welcome. I am Arshad, a mechanical engineer who connects the machine to the system around it. These repositories show working chains, not a software list: real operating context becomes models, models become product requirements, and requirements become traceable engineering artefacts.</p>
+          <p class="lede">Welcome, please explore. I hope you find something useful here. I am Arshad, a mechanical engineer who understands the warehouse, supply chain and logistics around the machine. Walk with me: I will show you where I fit, how my systems connect, the tools I fired myself, and the proof behind every claim. Place me where design, production and operations meet. If there is something I can teach, or something cool we can build together, let us do it.</p>
           <div class="hero-actions">
             <a class="primary-action" href="https://muse.ai/files/1328517173678885/1509967967729542/0oc3jhkei7hhqkz18kjydtt2/Arshad_Abbasia_Portefolje.pdf" target="_blank" rel="noreferrer">View portfolio PDF</a>
-            <a class="secondary-action" href="#fit">See where I contribute</a>
+            <a class="secondary-action" href="#fit">Walk with me, start here</a>
           </div>
         </div>
         <aside class="hero-note">
-          <strong>Choose a capability system</strong>
-          <p>Each cluster explains what I built, how a company can use it and where the proof lives. Select a cluster to filter the evidence ledger below.</p>
+          <strong>Start here, I will guide you</strong>
+          <p>First I show you where I can contribute. Then I open the architecture, the tooling envelopes and the evidence. Tap any capability system and I will filter the proof for you below.</p>
         </aside>
       </div>
       <div class="truth-line" aria-label="Portfolio principles">
@@ -236,10 +273,10 @@
     <section id="fit" class="shell fit-section" aria-labelledby="fit-title">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Recruiter view</div>
-          <h2 id="fit-title">Resourceful across the product journey.</h2>
+          <div class="eyebrow">Step one · where I fit</div>
+          <h2 id="fit-title">Let me show you where I can help.</h2>
         </div>
-        <p>The technical landscape below supports one practical identity: a mechanical product developer who can connect the machine, its production path and the operational system around it.</p>
+        <p class="walk">I am one person with one identity: a mechanical product developer who connects the machine, its production path and the operational system around it. Read these three cards and you will know which door to place me through: mechanical, production, design, warehouse, supply chain, logistics, or the frontier work that future-proofs a team.</p>
       </div>
       <div class="fit-grid">
         <article class="fit-card">
@@ -267,15 +304,15 @@
         <div class="journey-step"><span>Systems</span><strong>MSc logistics and operational modelling</strong></div>
         <div class="journey-step"><span>Frontier</span><strong>Traceable CAD, simulation and decision workflows</strong></div>
       </div>
-      <p class="fit-note">Best fit: roles where mechanical products must be manufacturable, delivered reliably and useful in the real operating environment.</p>
+      <p class="fit-note">My best fit, honestly: roles where a mechanical product must be manufacturable, delivered reliably and useful in the real operating environment. Keep walking, next I show you how the pieces connect.</p>
     </section>
 
     <section id="architecture" class="shell" aria-labelledby="architecture-title">
       <div class="architecture">
         <div class="control">
-          <div class="eyebrow">Control plane</div>
-          <h2 id="architecture-title">Six connected capability systems</h2>
-          <p>Built across warehouse research, computational logistics, offshore simulation and NORA. Select any system to inspect its evidence.</p>
+          <div class="eyebrow">Step two · how I connect it</div>
+          <h2 id="architecture-title">Here is how my six systems connect.</h2>
+          <p>I built these across warehouse research, computational logistics, offshore simulation and NORA. Follow the chain with me: I observe reality, model the decision, design the artefact, then verify and communicate it. Tap any system and I will show you its evidence.</p>
         </div>
         <div class="system-chain" aria-label="How the systems connect">
           <div class="system-step"><span>01</span><strong>Observe reality</strong><small>NVDB · Trafikkdata · Frost · AIS · OpenStreetMap</small></div>
@@ -391,10 +428,10 @@
     <section id="tooling" class="shell" aria-labelledby="tooling-title">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Tooling, in envelopes</div>
-          <h2 id="tooling-title">Clusters, not a tool list.</h2>
+          <div class="eyebrow">Step three · tools I fired myself</div>
+          <h2 id="tooling-title">Open an envelope with me.</h2>
         </div>
-        <p>APIs travel in clusters. Each envelope says which repo, what context, what I fired myself and what artefact sits in git. A tool with no fired action keeps its true chip: generated, mapped or scouted.</p>
+        <p class="walk">I do not hand you a tool list. My APIs travel in clusters, open and keyless first. In each envelope I tell you the repo, the context, what I fired with my own hands and what artefact sits in git for you to open. Where I have not fired a tool natively, I say so plainly: generated, mapped or scouted.</p>
       </div>
       <div class="envelopes">
         <article class="envelope">
@@ -467,10 +504,10 @@
     <section id="evidence" class="shell" aria-labelledby="evidence-title">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Evidence ledger</div>
-          <h2 id="evidence-title">Inspect the proof.</h2>
+          <div class="eyebrow">Step four · check my proof</div>
+          <h2 id="evidence-title">Do not take my word. Inspect it.</h2>
         </div>
-        <p>This is a selected capability map, not a claim to know every item catalogued across the repositories. Search or filter, then follow the evidence path.</p>
+        <p class="walk">This is my selected capability map, not a claim to know everything catalogued in my repositories. Search a tool you care about, filter by status, and follow the evidence path I leave for you.</p>
       </div>
       <div class="tool-controls">
         <label>
@@ -496,10 +533,10 @@
     <section id="repositories" class="shell" aria-labelledby="repo-title">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Repository graph</div>
-          <h2 id="repo-title">Eleven repositories. Defined roles.</h2>
+          <div class="eyebrow">Step five · walk my repositories</div>
+          <h2 id="repo-title">Come inside my eleven repositories.</h2>
         </div>
-        <p>Repositories remain independent systems connected by claims, evidence, geometry, model and visual contracts. The portfolio does not pretend they form one production platform.</p>
+        <p class="walk">Each repository has one defined role, and I tell you in two or three lines what I built, how, and how your company can use it. They stay independent systems, connected by claims, evidence and geometry. I will not pretend they are one production platform.</p>
       </div>
       <div class="repo-grid">
         <a class="repo" href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>A warehouse-robot design study built like a product file: 26 frontier systems and 24 sourced problems mapped first, then a 36-part case-picker with safety factors calculated and geometry generated to Rhino, CadQuery STEP and Blender from one specification. For a company: warehouse pain points turned into traceable mechanical requirements.</p><span>Mechanical product layer</span></a>
@@ -518,9 +555,9 @@
 
     <section id="principle" class="principle">
       <div class="shell">
-        <div class="eyebrow">Architecture principle</div>
+        <div class="eyebrow">Before you go · my principle</div>
         <blockquote>Operational models become <em>product requirements</em>. Product requirements become traceable mechanical artefacts.</blockquote>
-        <p>The portfolio is strongest when software and logistics explain better engineering judgement - not when they compete with the mechanical identity.</p>
+        <p>That is my walkthrough. My software and logistics exist to explain better engineering judgement, never to compete with the mechanical engineer I am. If something here is useful to you, or you have something to teach me, or something cool we should build together, let us do it.</p>
       </div>
     </section>
   </main>
@@ -633,7 +670,7 @@
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 els.forEach(function(e){e.classList.add('reveal')});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
-els.forEach(function(e){io.observe(e)});})();
+els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},350);addEventListener('hashchange',function(){setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},450)});})();
 </script>
 </body>
 </html>
