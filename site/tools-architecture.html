@@ -155,6 +155,36 @@
     .env-row span{color:var(--muted)}
     @media(max-width:850px){.envelopes{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worker{transition:none}}
+  
+    /* cinematic glass layer, identity locked: charcoal, gold, graphite */
+    body{background:
+      radial-gradient(1100px 620px at 85% -10%,rgba(199,164,127,.14),transparent 60%),
+      radial-gradient(900px 560px at -10% 22%,rgba(94,140,140,.10),transparent 60%),
+      radial-gradient(1000px 700px at 60% 115%,rgba(199,164,127,.08),transparent 60%),
+      linear-gradient(180deg,#0a0908,#050505 40%,#080706)}
+    .site-head{background:rgba(8,8,8,.55);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+    h1{background:linear-gradient(100deg,#fff 30%,#e8dcc8 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .fit-card,.worker,.envelope,.repo,.architecture,.principle,.hero-note{
+      background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(199,164,127,.05));
+      border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);
+      backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+      box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.09)}
+    .hero-note{border-left:1px solid rgba(199,164,127,.45);padding:20px 22px}
+    .envelope{position:relative;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+    .envelope::before{content:"";position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+    .envelope:hover{transform:translateY(-4px);border-color:rgba(199,164,127,.45);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(199,164,127,.15),0 0 42px rgba(199,164,127,.12)}
+    .envelope:hover::before{transform:translateX(120%)}
+    .env-tab{background:rgba(199,164,127,.14);border:1px solid rgba(199,164,127,.35);color:#e8dcc8;backdrop-filter:blur(8px)}
+    .repo,.worker,.fit-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+    .repo:hover,.worker:hover,.fit-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24);box-shadow:0 24px 56px rgba(0,0,0,.6),0 0 34px rgba(94,140,140,.10)}
+    .system-step{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    .chip,.filter{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+    .primary-action{box-shadow:0 10px 30px rgba(244,244,242,.18)}
+    .secondary-action{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.envelope,.repo,.worker,.fit-card{transition:none}.envelope::before{display:none}}
+    @media (max-width:640px){.fit-card,.worker,.envelope,.repo{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
   </style>
 </head>
 <body>
@@ -250,7 +280,7 @@
         <div class="system-chain" aria-label="How the systems connect">
           <div class="system-step"><span>01</span><strong>Observe reality</strong><small>NVDB · Trafikkdata · Frost · AIS · OpenStreetMap</small></div>
           <div class="system-step"><span>02</span><strong>Model decisions</strong><small>OR-Tools · PyVRP · Pyomo/HiGHS · SimPy</small></div>
-          <div class="system-step"><span>03</span><strong>Design artefacts</strong><small>SolidWorks · Rhino · Grasshopper · CadQuery · ANSYS</small></div>
+          <div class="system-step"><span>03</span><strong>Design artefacts</strong><small>SolidWorks · Rhino · Grasshopper · CadQuery · ANSYS Workbench</small></div>
           <div class="system-step"><span>04</span><strong>Verify and communicate</strong><small>CesiumJS · deck.gl · MapLibre · pytest · Actions</small></div>
         </div>
         <div class="down" aria-hidden="true">↓</div>
@@ -293,7 +323,7 @@
             <div class="brand-row" aria-label="Representative tools">
               <span class="brand"><img src="https://cdn.simpleicons.org/qgis/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">QGIS</span>
               <span class="brand"><img src="https://cdn.simpleicons.org/openstreetmap/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">OSM</span>
-              <span class="brand"><img src="https://cdn.simpleicons.org/postgresql/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">PostGIS</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/duckdb/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">DuckDB</span>
             </div>
             <small><b>Company value:</b> Turns real roads, movement and external data into constraints engineers can design against.</small>
           </button>
@@ -333,7 +363,7 @@
             <h3>Research integrity</h3>
             <p>tests · provenance · reproducible builds · audit trails</p>
             <div class="brand-row" aria-label="Representative tools">
-              <span class="brand"><img src="https://cdn.simpleicons.org/docker/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Docker</span>
+              <span class="brand"><img src="https://cdn.simpleicons.org/githubactions/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Actions</span>
               <span class="brand"><img src="https://cdn.simpleicons.org/githubactions/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">Actions</span>
               <span class="brand"><img src="https://cdn.simpleicons.org/pytest/d7d4cd" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">pytest</span>
             </div>
@@ -412,8 +442,8 @@
           <h3>Mechanical design and CAD</h3>
           <p class="env-tools">SolidWorks · AutoCAD · Rhino · Grasshopper · CadQuery · ANSYS Workbench</p>
           <div class="env-row"><b>Repo</b><span>Workshop record, warehouse-management-research. Parts that must be made, not just drawn.</span></div>
-          <div class="env-row"><b>I fired</b><span>I held workshop drawings to ±0.02 mm. One specification generated a 36-part case-picker in Rhino, and CadQuery STEP re-read 36 of 36 solids. ANSYS APDL is generated and labelled generated, safety factors calculated analytically. Heron stays scouted until my own definition is in git.</span></div>
-          <div class="env-row"><b>Artefact</b><span>STEP file, Rhino model, drawings and APDL scripts in git.</span></div>
+          <div class="env-row"><b>I fired</b><span>I held workshop drawings to ±0.02 mm. One specification generated a 36-part case-picker in Rhino, and CadQuery STEP re-read 36 of 36 solids. ANSYS Workbench is the structural check in this chain, degree FEA behind it. The APDL input is generated from the same specification and labelled generated, safety factors calculated analytically, native Workbench run still to fire. Heron stays scouted until my own definition is in git.</span></div>
+          <div class="env-row"><b>Artefact</b><span>STEP file, Rhino model, drawings and ANSYS APDL scripts in git, ready for a native Workbench solve.</span></div>
         </article>
         <article class="envelope">
           <span class="env-tab">Verify envelope</span>
@@ -475,14 +505,14 @@
         <a class="repo" href="https://github.com/Astheno-sphere/warehouse-management-research" target="_blank" rel="noreferrer"><span class="num">01 · PRIMARY CASE</span><h3>warehouse-management-research</h3><p>A warehouse-robot design study built like a product file: 26 frontier systems and 24 sourced problems mapped first, then a 36-part case-picker with safety factors calculated and geometry generated to Rhino, CadQuery STEP and Blender from one specification. For a company: warehouse pain points turned into traceable mechanical requirements.</p><span>Mechanical product layer</span></a>
         <a class="repo" href="https://github.com/Astheno-sphere/computational_Logistics" target="_blank" rel="noreferrer"><span class="num">02 · CORE ENGINE</span><h3>computational_Logistics</h3><p>Norwegian places modelled from real data: Molde depot coverage, routing loops and pinch points on the actual road network, Oslo sentrum ranked from live Trafikkdata, MET weather and OpenStreetMap. For a company: routes and depots decided on evidence, with QGIS, OR-Tools and PyVRP.</p><span>Operational-intelligence layer</span></a>
         <a class="repo" href="https://github.com/Astheno-sphere/NORA_BUILD_DAY" target="_blank" rel="noreferrer"><span class="num">03 · CONTROL</span><h3>NORA_BUILD_DAY</h3><p>A decision compiler from NORA Problem-Solving Day in Oslo: live Norwegian connectors (NVDB, Frost, AIS), a capability registry and gates that refuse a number without provenance. For a company: the Statens vegvesen salting mechanism, synthetic parts labelled, no saving claimed.</p><span>Decision and provenance layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/offshore_simulations" target="_blank" rel="noreferrer"><span class="num">04 · ENGINE</span><h3>offshore_simulations</h3><p>Offshore and maritime operations on real geography: ferry and fairway graphs, helicopter logistics, weather windows, scenario analysis. Sea legs follow real routes, never straight lines. For a company: fleet, base and schedule choices tested before money is spent.</p><span>Simulation and visual layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/Arshad_Abbasia" target="_blank" rel="noreferrer"><span class="num">05 · PUBLIC</span><h3>Arshad_Abbasia</h3><p>The curated front door: this page, the evidence map and case-study entry points, kept synchronised with the evidence. For a company: five minutes here shows the working chains, not a tool list.</p><span>Presentation layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/norsk-job-hunt-" target="_blank" rel="noreferrer"><span class="num">06 · IDENTITY</span><h3>norsk-job-hunt-</h3><p>The claim-control file behind the CVs: education mapping, HR reviews, variant history and the rule that no number travels without a source. For a company: the same discipline on drawings, BOMs and release notes.</p><span>Identity control plane</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/TRF" target="_blank" rel="noreferrer"><span class="num">07 · RESEARCH</span><h3>TRF</h3><p>Trustworthy-record mechanisms as executable artefacts: the thesis idea in running code, with Z3 formal checks. For a company: audit trails and data integrity treated as engineering.</p><span>Research artefact layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/TRF-thesis" target="_blank" rel="noreferrer"><span class="num">08 · REPRODUCIBILITY</span><h3>TRF-thesis</h3><p>The MSc thesis as a reproducible package: build tooling, evidence, Zenodo DOIs, presented at NORS 2025 in Kristiansund. For a company: research another engineer can rerun and check.</p><span>Scholarly evidence layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/NGHS-" target="_blank" rel="noreferrer"><span class="num">09 · DESIGN</span><h3>NGHS-</h3><p>Interface reconstruction and visual direction, research-led and measured against a reference rather than taste. For a company: product interfaces and documentation people can actually use.</p><span>Visual-design layer</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/Birdye_Natal_ephimeris" target="_blank" rel="noreferrer"><span class="num">10 · OTHER RESEARCH</span><h3>Birdye_Natal_ephimeris</h3><p>A multi-system knowledge-architecture experiment, kept deliberately off the mechanical recruiter path. For a company: only this, that I can hold conflicting systems in one model without flattening them.</p><span>Knowledge-system experiment</span></a>
-        <a class="repo" href="https://github.com/Astheno-sphere/claude-mcp-servers" target="_blank" rel="noreferrer"><span class="num">11 · SUPPORT</span><h3>claude-mcp-servers</h3><p>Agent and connector infrastructure that supports the work above, MCP included. For a company: automation plumbing, claimed only where evidence exists.</p><span>Infrastructure only</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/offshore_simulations" target="_blank" rel="noreferrer"><span class="num">04 · ENGINE</span><h3>offshore_simulations</h3><p>Offshore and maritime operations on real geography: ferry and fairway graphs, helicopter logistics, weather windows, scenario analysis. Sea legs follow real routes, never straight lines. For a company: fleet, base and schedule choices tested before money is spent. Tools: SimPy, AIS, MET weather, scenario gates.</p><span>Simulation and visual layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/Arshad_Abbasia" target="_blank" rel="noreferrer"><span class="num">05 · PUBLIC</span><h3>Arshad_Abbasia</h3><p>The curated front door: this page, the evidence map and case-study entry points, kept synchronised with the evidence. For a company: five minutes here shows the working chains, not a tool list. Tools: HTML, GitHub Pages, evidence ledger.</p><span>Presentation layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/norsk-job-hunt-" target="_blank" rel="noreferrer"><span class="num">06 · IDENTITY</span><h3>norsk-job-hunt-</h3><p>The claim-control file behind the CVs: education mapping, HR reviews, variant history and the rule that no number travels without a source. For a company: the same discipline on drawings, BOMs and release notes. Tools: claim ledgers, variant history, review notes.</p><span>Identity control plane</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/TRF" target="_blank" rel="noreferrer"><span class="num">07 · RESEARCH</span><h3>TRF</h3><p>Trustworthy-record mechanisms as executable artefacts: the thesis idea in running code, with Z3 formal checks. For a company: audit trails and data integrity treated as engineering. Tools: Python, Z3, executable record mechanisms.</p><span>Research artefact layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/TRF-thesis" target="_blank" rel="noreferrer"><span class="num">08 · REPRODUCIBILITY</span><h3>TRF-thesis</h3><p>The MSc thesis as a reproducible package: build tooling, evidence, Zenodo DOIs, presented at NORS 2025 in Kristiansund. For a company: research another engineer can rerun and check. Tools: Z3, Streamlit, Zenodo DOI releases.</p><span>Scholarly evidence layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/NGHS-" target="_blank" rel="noreferrer"><span class="num">09 · DESIGN</span><h3>NGHS-</h3><p>Interface reconstruction and visual direction, research-led and measured against a reference rather than taste. For a company: product interfaces and documentation people can actually use. Tools: HTML, CSS, measured visual comparison.</p><span>Visual-design layer</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/Birdye_Natal_ephimeris" target="_blank" rel="noreferrer"><span class="num">10 · OTHER RESEARCH</span><h3>Birdye_Natal_ephimeris</h3><p>A multi-system knowledge-architecture experiment, kept deliberately off the mechanical recruiter path. For a company: only this, that I can hold conflicting systems in one model without flattening them. Tools: Python, pyswisseph, source texts in git.</p><span>Knowledge-system experiment</span></a>
+        <a class="repo" href="https://github.com/Astheno-sphere/claude-mcp-servers" target="_blank" rel="noreferrer"><span class="num">11 · SUPPORT</span><h3>claude-mcp-servers</h3><p>Agent and connector infrastructure that supports the work above, MCP included. For a company: automation plumbing, claimed only where evidence exists. Tools: MCP servers, connectors, automation scripts.</p><span>Infrastructure only</span></a>
       </div>
     </section>
 
@@ -548,7 +578,7 @@
       {name:"FFmpeg / Remotion / Manim",group:"visual",system:"Technical storytelling",status:"tested",label:"Tested outputs",proof:"Film, animation and analytical storytelling workflows",url:"https://github.com/Astheno-sphere/offshore_simulations"},
       {name:"Cesium / MapLibre",group:"visual",system:"Geospatial digital-twin presentation",status:"wired",label:"Wired / project-specific",proof:"Geospatial visual layers and digital-twin research; evidence remains repository-specific",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
       {name:"MCP servers",group:"integrity",system:"Agent-accessible engineering tools",status:"tested",label:"Tested interfaces",proof:"Repository-specific servers expose bounded tools for optimisation, decisions and CAD generation",url:"https://github.com/Astheno-sphere/NORA_BUILD_DAY"},
-      {name:"Docker / GitHub Actions",group:"integrity",system:"Reproducible execution",status:"wired",label:"Wired",proof:"Environment packaging, CI, scheduled fetches, solver and render workflows",url:"https://github.com/Astheno-sphere/offshore_simulations/tree/main/.github/workflows"},
+      {name:"GitHub Actions",group:"integrity",system:"Reproducible execution",status:"wired",label:"Wired",proof:"CI, scheduled fetches, solver and render workflows",url:"https://github.com/Astheno-sphere/offshore_simulations/tree/main/.github/workflows"},
       {name:"OpenFOAM",group:"simulation",system:"Computational fluid dynamics",status:"tested",label:"Smoke-tested only",proof:"Environment smoke test; no claim of production CFD mastery",url:"https://github.com/Astheno-sphere/Arshad_Abbasia/blob/main/TOOL-MAP.md"},
       {name:"build123d / FreeCAD / OpenSCAD",group:"mechanical",system:"Open CAD ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Relevant open CAD routes catalogued for future neutral-file workflows",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
       {name:"ROS 2 / Nav2 / MoveIt 2 / Open-RMF",group:"warehouse",system:"Robot and fleet ecosystem",status:"scouted",label:"Reference ecosystem",proof:"Warehouse robotics projects mapped; not presented as personal native operation",url:"https://github.com/Astheno-sphere/warehouse-management-research/blob/main/library/tools.json"},
@@ -597,5 +627,13 @@
     }));
     render();
   </script>
+
+<script>
+(function(){var els=document.querySelectorAll('.envelope,.repo,.worker,.fit-card,.system-step');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+els.forEach(function(e){e.classList.add('reveal')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </body>
 </html>
