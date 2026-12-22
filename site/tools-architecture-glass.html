@@ -264,7 +264,26 @@
     @media(max-width:850px){.journey-grid,.research-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:600px){.journey-grid,.research-grid{grid-template-columns:1fr}}
  nav{gap:14px;font-size:.84rem}nav a{white-space:nowrap}.brand{white-space:nowrap}@media(max-width:1100px){nav{gap:8px;font-size:.78rem}nav a{padding:6px 8px}}
-</style>
+
+    /* hero tool logo strip 2026-12-23 */
+    .hero-tools{margin-top:26px;border:1px solid rgba(199,164,127,.45);border-radius:18px;padding:20px;background:linear-gradient(180deg,rgba(199,164,127,.12),rgba(255,255,255,.02))}
+    .hero-tools-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+    .hero-tools-head strong{font-size:1.15rem;letter-spacing:.01em}
+    .hero-tools-head span{color:var(--accent);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+    .hero-tool-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+    .hero-tool{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid rgba(199,164,127,.35);border-radius:14px;padding:16px 14px;background:rgba(0,0,0,.35);min-height:118px}
+    .hero-tool img,.hero-tool svg{height:34px;width:34px;object-fit:contain;color:var(--accent)}
+    .hero-tool b{font-size:1.28rem;line-height:1.05;letter-spacing:.01em;color:#fff}
+    .hero-tool small{color:var(--muted);font-size:.82rem;line-height:1.35}
+    .hero-tool em{font-style:normal;color:var(--accent);font-weight:700}
+    .cert-card{display:block;border:1px solid rgba(199,164,127,.5);border-radius:14px;padding:20px;margin-top:14px;background:linear-gradient(180deg,rgba(199,164,127,.12),rgba(255,255,255,.02))}
+    .cert-card span{color:var(--accent);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+    .cert-card h3{margin:8px 0 6px;font-size:1.25rem;color:#fff}
+    .cert-card p{color:var(--muted);margin:0}
+    .cert-card b{color:var(--accent)}
+    @media(max-width:1100px){.hero-tool-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:640px){.hero-tool-grid{grid-template-columns:repeat(2,1fr)}.hero-tool b{font-size:1.15rem}}
+  </style>
 </head>
 <body>
   <header class="site-head">
@@ -312,6 +331,19 @@
         <span>Years of schooling, months of hands-on building</span>
         <span>Open sources, credited in git</span>
       </div>
+      <div class="hero-tools" aria-label="Core engineering tools: AMPL, ANSYS, SolidWorks, Rhino, Grasshopper, Heron and Grasshopper data trees">
+        <div class="hero-tools-head"><strong>The tools I build with, up front</strong><span>AMPL · ANSYS · SolidWorks · Rhino · Grasshopper · Heron · Data trees</span></div>
+        <div class="hero-tool-grid">
+          <div class="hero-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H7l7 8-7 8h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><b>AMPL</b><small>Optimisation modelling, sets, constraints, solvers</small></div>
+          <div class="hero-tool"><img src="https://cdn.simpleicons.org/ansys/c7a47f" alt="ANSYS logo" loading="lazy" decoding="async" onerror="this.hidden=true"><b>ANSYS</b><small><em>ANSYS Workbench</em> structural verification, FEA</small></div>
+          <div class="hero-tool"><img src="https://cdn.simpleicons.org/dassaultsystemes/c7a47f" alt="Dassault Systèmes logo" loading="lazy" decoding="async" onerror="this.hidden=true"><b>SolidWorks</b><small>Mechanical CAD, drawings, assemblies</small></div>
+          <div class="hero-tool"><img src="https://cdn.simpleicons.org/rhinoceros/c7a47f" alt="Rhino logo" loading="lazy" decoding="async" onerror="this.hidden=true"><b>Rhino</b><small>Rhino 3D parametric geometry</small></div>
+          <div class="hero-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="19" cy="6" r="2.4" fill="currentColor"/><circle cx="12" cy="18" r="2.4" fill="currentColor"/><path d="M7 7l3.5 8M17 7l-3.5 8M8 6h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b>Grasshopper</b><small>Visual programming inside Rhino</small></div>
+          <div class="hero-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="2.4" fill="currentColor"/></svg><b>Heron</b><small><em>Heron GIS for Grasshopper</em>, maps into the model</small></div>
+          <div class="hero-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.4" fill="currentColor"/><circle cx="5" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/><circle cx="5" cy="20" r="2.4" fill="currentColor"/><circle cx="19" cy="20" r="2.4" fill="currentColor"/><path d="M12 6v3M12 9l-6 1M12 9l6 1M5 14v4M19 14v4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b>Data trees</b><small><em>Grasshopper data trees</em>, branched geometry and data</small></div>
+        </div>
+      </div>
+
     </div>
 
 
@@ -659,6 +691,7 @@
         <a class="j-card" href="https://doi.org/10.5281/zenodo.23819274" target="_blank" rel="noreferrer"><span class="when">Zenodo</span><h3>Archived records</h3><p>Concept DOI 10.5281/zenodo.23819274 · v1.3.0 DOI 10.5281/zenodo.23989242 · ORCID 0000-0001-9461-9442</p></a>
         <a class="j-card" href="https://trfhimolde.streamlit.app" target="_blank" rel="noreferrer"><span class="when">Streamlit</span><h3>Thesis, live</h3><p>Open the app and run the idea yourself.</p></a>
       </div>
+        <a class="cert-card" href="https://www.coursera.org/account/accomplishments/professional-cert/RQR6KV4JQNBZ" target="_blank" rel="noreferrer"><span>Certificate · Coursera · verify it</span><h3>Google Project Management Professional Certificate, 2022</h3><p>Google Project Management Professional 2022, credential RQR6KV4JQNBZ. <b>Open the verified certificate on Coursera</b> and check it yourself.</p></a>
     </section>
 
     <section id="principle" class="principle">
