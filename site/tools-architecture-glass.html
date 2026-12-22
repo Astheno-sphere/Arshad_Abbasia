@@ -222,7 +222,44 @@
     .walk{color:#cfccc4;max-width:760px}
     @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}.tool-row{transition:none}}
     @media (max-width:640px){.fit-card,.worker,.envelope,.repo,.architecture,.journey,.tool-row{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}body::before,body::after{filter:blur(60px)}}
-  </style>
+  
+    /* corporate glass v7: restrained, smooth, boardroom */
+    body::before,body::after{animation:none;filter:blur(120px);opacity:.45}
+    body::before{background:radial-gradient(circle at 35% 35%,rgba(199,164,127,.16),transparent 70%)}
+    body::after{background:radial-gradient(circle at 60% 40%,rgba(94,140,140,.13),transparent 70%)}
+    .hero::before{opacity:.5;filter:blur(50px)}
+    h1{background:none;color:var(--text)}
+    .fit-card,.worker,.envelope,.repo,.architecture,.principle,.hero-note,.journey,.evidence-base,.tool-row,.truth-line,.footer .shell{
+      background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+      border:1px solid rgba(255,255,255,.10);border-radius:14px;
+      backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);
+      box-shadow:0 12px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+    .architecture{border-radius:18px}
+    .envelope:hover,.repo:hover,.worker:hover,.fit-card:hover{transform:translateY(-2px);border-color:rgba(199,164,127,.38);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.09)}
+    .envelope::before{display:none}
+    .site-head{background:rgba(8,8,8,.72);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2)}
+    .edu-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .edu-strip span{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;font-size:.8rem;color:#d8d5cd;background:rgba(255,255,255,.04)}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .tab{cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:.88rem}
+    .tab.active{color:#111;background:var(--accent);border-color:var(--accent);font-weight:700}
+    .tab-panel{display:none}.tab-panel.active{display:block}
+    .journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .j-card{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));backdrop-filter:blur(18px)}
+    .j-card h3{margin:10px 0 8px;font-size:1.05rem}.j-card p{color:var(--muted);margin:0;font-size:.92rem}
+    .j-card .when{color:var(--accent);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+    .org-logo{display:flex;align-items:center;gap:12px;min-height:44px}
+    .org-logo img{height:38px;width:auto;background:#f4f1ea;border-radius:8px;padding:5px}
+    .wordmark{font-weight:850;letter-spacing:.06em;font-size:1.05rem;color:#fff}
+    .wordmark small{display:block;letter-spacing:.22em;font-size:.62rem;color:var(--accent)}
+    .org-no{color:var(--quiet);font-size:.78rem;margin-top:12px}
+    .research-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .ansys-node{margin-top:14px;border:1px solid rgba(199,164,127,.45);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(199,164,127,.10),rgba(255,255,255,.03));backdrop-filter:blur(16px)}
+    .ansys-node strong{color:#e8dcc8}.ansys-node p{color:var(--muted);margin:6px 0 0;font-size:.92rem}
+    @media(max-width:850px){.journey-grid,.research-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.journey-grid,.research-grid{grid-template-columns:1fr}}
+ nav{gap:14px;font-size:.84rem}nav a{white-space:nowrap}.brand{white-space:nowrap}@media(max-width:1100px){nav{gap:8px;font-size:.78rem}nav a{padding:6px 8px}}
+</style>
 </head>
 <body>
   <header class="site-head">
@@ -234,11 +271,13 @@
         Arshad Engineering Systems
       </a>
       <nav aria-label="Primary navigation">
+        <a href="#journey">My journey</a>
         <a href="#fit">Where I fit</a>
         <a href="#architecture">Capability systems</a>
         <a href="#tooling">Tooling envelopes</a>
         <a href="#evidence">Evidence</a>
         <a href="#repositories">Repositories</a>
+        <a href="#research">Research</a>
         <a href="#principle">Method</a>
       </nav>
     </div>
@@ -251,6 +290,7 @@
           <div class="eyebrow">Welcome in · let me walk you through my work</div>
           <h1>The machine and the system it must survive.</h1>
           <p class="lede">Welcome, please explore. I hope you find something useful here. I am Arshad, a mechanical engineer who understands the warehouse, supply chain and logistics around the machine. Walk with me: I will show you where I fit, how my systems connect, the tools I fired myself, and the proof behind every claim. Place me where design, production and operations meet. If there is something I can teach, or something cool we can build together, let us do it.</p>
+          <div class="edu-strip" aria-label="Education"><span>Diploma, Mechanical Engineering</span><span>B.E. Mechanical Engineering, University of Mumbai</span><span>MSc Sustainable Energy Logistics, Høgskolen i Molde</span></div>
           <div class="hero-actions">
             <a class="primary-action" href="https://muse.ai/files/1328517173678885/1509967967729542/0oc3jhkei7hhqkz18kjydtt2/Arshad_Abbasia_Portefolje.pdf" target="_blank" rel="noreferrer">View portfolio PDF</a>
             <a class="secondary-action" href="#fit">Walk with me, start here</a>
@@ -269,6 +309,32 @@
       </div>
     </div>
 
+
+    
+    <section id="journey" class="shell" aria-labelledby="journey-title">
+      <div class="section-head"><div><div class="eyebrow">My journey · in my words</div><h2 id="journey-title">I started with tolerances. I now model whole systems.</h2></div>
+      <p class="walk">Good portfolios show the problem, my role, how I checked it, and the result. So here is my CV as a walk, not a list. Open a tab and I will take you through it.</p></div>
+      <div class="tabs" role="tablist" aria-label="CV journey">
+        <button class="tab active" data-tab="edu" type="button">Education</button>
+        <button class="tab" data-tab="work" type="button">Work</button>
+        <button class="tab" data-tab="boards" type="button">Boards</button>
+      </div>
+      <div class="tab-panel active" data-panel="edu"><div class="journey-grid">
+        <article class="j-card"><span class="when">Foundation</span><h3>Diploma in Mechanical Engineering</h3><p>I learned machines from the workshop floor: theory of machines, production processes, metrology and quality control, design of machine elements. This is where ±0.02 mm stopped being a number and became a promise.</p></article>
+        <article class="j-card"><span class="when">Bachelor</span><h3>B.E. Mechanical Engineering, University of Mumbai</h3><p>I went deeper: machine design, mechanical vibrations, finite element analysis, CAD/CAM/CAE, mechatronics and production planning. My final-year projects earned the top grade, and FEA here is the root of my ANSYS Workbench chain today.</p></article>
+        <article class="j-card"><span class="when">Master · Molde</span><h3>MSc Sustainable Energy Logistics, Høgskolen i Molde</h3><p>I came to Molde to learn the system around the machine: offshore energy logistics, vehicle routing, energy analytics and transport planning. My thesis is submitted, and this page is where that education meets my workshop hands.</p></article>
+      </div></div>
+      <div class="tab-panel" data-panel="work"><div class="journey-grid">
+        <article class="j-card"><span class="when">Workshop</span><h3>I built and measured real parts</h3><p>Go-kart chassis, gearbox, crimping machine, locomotive vibration work. Problem, drawing, test, result. The documented cases sit in my portfolio PDF.</p></article>
+        <article class="j-card"><span class="when">STARZZ</span><h3>I carried products and fixed dates</h3><p>At STARZZ I built sport gear for athletes and carried the logistics around it: suppliers in China, Vietnam and Europe, shipments and travel that could not slip, equipment seen on German television.</p></article>
+        <article class="j-card"><span class="when">Now</span><h3>I build traceable engineering systems</h3><p>Warehouse robot study, Molde and Oslo models on live Norwegian data, decision gates that refuse a number without provenance. You will inspect all of it below.</p></article>
+      </div></div>
+      <div class="tab-panel" data-panel="boards"><div class="journey-grid">
+        <article class="j-card"><div class="org-logo"><span class="wordmark">START<small>MOLDE</small></span></div><h3>Board Member, Business Development and Partnerships</h3><p>I connect HiMolde students with the regional business community. I have built collaboration with Aprikos Venture, EcoTrain from Paris, Neuer Maritime, Møre og Romsdal fylkeskommune and Kvæfjord kommune.</p><p class="org-no">START Molde · Org. no. 937 138 628</p></article>
+        <article class="j-card"><div class="org-logo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/LO-emblem.svg/250px-LO-emblem.svg.png" alt="LO emblem" loading="lazy" onerror="this.hidden=true"><span class="wordmark">LO<small>STUDENTENE · HIMOLDE</small></span></div><h3>Board Member, LO Studentene</h3><p>I sit on the student board at Høgskolen i Molde, because engineers should understand working life, rights and the people inside the systems we design.</p><p class="org-no">LO Studentene is part of Landsorganisasjonen i Norge · Parent org. no. 971 074 337</p></article>
+        <article class="j-card"><span class="when">Why it matters</span><h3>I work with people, not only parts</h3><p>Partnerships taught me to open doors between students and companies. Board work taught me governance and trust. Both travel with me into product and operations teams.</p></article>
+      </div></div>
+    </section>
 
     <section id="fit" class="shell fit-section" aria-labelledby="fit-title">
       <div class="section-head">
@@ -320,6 +386,7 @@
           <div class="system-step"><span>03</span><strong>Design artefacts</strong><small>SolidWorks · Rhino · Grasshopper · CadQuery · ANSYS Workbench</small></div>
           <div class="system-step"><span>04</span><strong>Verify and communicate</strong><small>CesiumJS · deck.gl · MapLibre · pytest · Actions</small></div>
         </div>
+        <div class="ansys-node"><strong>ANSYS Workbench, in my architecture:</strong> structural verification sits between design and release. My degree FEA and the generated APDL input check the case-picker mast and clamp against analytical safety factors, clamp SF 3.26 and vacuum SF 1.37. I label the APDL generated until a native Workbench solve is fired and read back.</div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="workers" id="workers">
           <button class="worker" data-group="mechanical" type="button">
@@ -553,6 +620,18 @@
       </div>
     </section>
 
+    
+    <section id="research" class="shell" aria-labelledby="research-title">
+      <div class="section-head"><div><div class="eyebrow">Research · inspect me</div><h2 id="research-title">My thesis, records and code, open to you.</h2></div>
+      <p class="walk">I do not ask you to trust a claim. Here are the doors: my GitHub, my thesis, its archived Zenodo records, and the live Streamlit app.</p></div>
+      <div class="research-grid">
+        <a class="j-card" href="https://github.com/Astheno-sphere" target="_blank" rel="noreferrer"><span class="when">GitHub</span><h3>Astheno-sphere</h3><p>Eleven repositories, explained below in plain words.</p></a>
+        <a class="j-card" href="https://github.com/Astheno-sphere/TRF-thesis" target="_blank" rel="noreferrer"><span class="when">Thesis</span><h3>Crypto-Erasure by Invalidation</h3><p>My MSc thesis package, presented at NORS 2025, Kristiansund.</p></a>
+        <a class="j-card" href="https://doi.org/10.5281/zenodo.23819274" target="_blank" rel="noreferrer"><span class="when">Zenodo</span><h3>Archived records</h3><p>Concept DOI 10.5281/zenodo.23819274 · v1.3.0 DOI 10.5281/zenodo.23989242 · ORCID 0000-0001-9461-9442</p></a>
+        <a class="j-card" href="https://trfhimolde.streamlit.app" target="_blank" rel="noreferrer"><span class="when">Streamlit</span><h3>Thesis, live</h3><p>Open the app and run the idea yourself.</p></a>
+      </div>
+    </section>
+
     <section id="principle" class="principle">
       <div class="shell">
         <div class="eyebrow">Before you go · my principle</div>
@@ -672,5 +751,6 @@ els.forEach(function(e){e.classList.add('reveal')});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
 els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},350);addEventListener('hashchange',function(){setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},450)});})();
 </script>
+<script>document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b)});document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===b.dataset.tab)})})});</script>
 </body>
 </html>
