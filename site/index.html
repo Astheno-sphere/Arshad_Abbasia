@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arshad Abbasia · Logistikk, innkjøp og transportmodellering</title>
-<meta name="description" content="Arshad Akhtar Abbasia, maskiningeniør og logistikk og innkjøpskoordinator. Trainee og koordinatorroller i logistikk, innkjøp og transport. Modeller på virkelige norske data, Molde og Oslo, åpen kode.">
+<meta name="description" content="Arshad Akhtar Abbasia, maskiningeniør og logistikk- og innkjøpskoordinator. Utforsk transportmodeller, 3D-modeller og simulering av robotfeil på lager.">
 <meta name="keywords" content="computational logistics, transportation modelling, supply chain, port and maritime logistics, offshore logistics, urban design, mechanical design, production facilities, meteorology, quality control, trainee, logistikk, innkjøp">
 <meta property="og:title" content="Arshad Abbasia · Arbeidet bak CV-en">
 <meta property="og:description" content="Molde er beviset, ikke grensen. Oslo er kjørt på live data. Åpen kode, ærlige grenser.">
@@ -37,6 +37,20 @@ td .tools{display:block;font-size:13px;color:#6b5f58;margin-top:5px}
 .btn.light{background:transparent;color:#6d1f2c}
 .foot{margin-top:48px;padding-top:16px;border-top:1px solid #b8aa9d;color:#6b5f58;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){td:first-child{min-width:120px}.ledger b{min-width:110px}}
+
+#warehouse{margin-block:48px;scroll-margin-top:80px}
+#warehouse .bench{display:grid;grid-template-columns:36% 64%;background:#101921;color:#edf5f9;border-radius:12px;overflow:hidden;margin:22px 0 16px}
+#warehouse .bench a{display:flex;flex-direction:column;color:inherit;text-decoration:none;padding:20px;min-width:0;border:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px}
+#warehouse .bench a+a{box-shadow:inset 1px 0 #ffffff24}
+#warehouse .bench a:is(:hover,:focus-visible){background-color:#203545;outline-offset:-4px}
+#warehouse .bench img{height:clamp(170px,21vw,265px);width:100%;object-fit:contain;margin:14px auto 22px}
+#warehouse .bench b{font:600 20px system-ui;color:#fff}
+#warehouse .bench span{font:15px/1.5 system-ui;color:#c2d0d8;margin:6px 0 18px;flex:1}
+#warehouse .bench small{font:600 13px system-ui;color:#f2c89d}
+#warehouse .bench em{font:12px monospace;color:#acbfc9;letter-spacing:.1em}
+#warehouse .run{display:inline-block;background:#f4ddbf;color:#201e1c;font:600 15px system-ui;padding:12px 18px;border-radius:6px;text-decoration:none}
+#warehouse .run:hover{background:#ffd09a}
+@media(max-width:650px){#warehouse .bench{grid-template-columns:1fr}#warehouse .bench a+a{box-shadow:inset 0 1px #ffffff24}#warehouse .bench img{height:155px}}
 </style></head><body><main class="wrap">
 <h1>Arbeidet bak CV-en,<br>åpent for etterprøving.</h1>
 <p class="lead">Arshad Akhtar Abbasia, maskiningeniør og logistikk og innkjøpskoordinator som også kan modellere. Molde er beviset, ikke grensen. Samme metode er kjørt på Oslo sentrum og live Oslo-data, og flytter til nye byer og land med nye data i samme motor. Systemene under er bygget på virkelige data. Ingen tall uten kilde, og syntetiske data er merket syntetiske.</p>
@@ -62,6 +76,7 @@ td .tools{display:block;font-size:13px;color:#6b5f58;margin-top:5px}
 <figcaption>En ferge er ikke en linje på et kart. Den er en tabell, et vær og en kø av biler som skal rekke noe. Modellene mine regner på den virkeligheten.</figcaption>
 </figure>
 
+<section id="warehouse" class="shell"><h2>Hvor lenge kan plukkingen fortsette hvis sorteringen stopper?</h2><p>Jeg laget to CAD-modeller og en simulering for å undersøke hvordan en feil påvirker leveransene. Stans Sort, følg med på pallbeholdningen og test reparasjonen med nye målinger.</p><div class="bench"><a href="https://astheno-sphere.github.io/warehouse-management-research/machine.html?model=grab"><em>01 / CAD</em><img src="grab-study.svg" alt="Mobil plukkrobot med dobbel mast"><b>Grab</b><span>Simuler en vakuumlekkasje og se hvilke oppdrag de andre robotene kan overta.</span><small>Utforsk Grab 3D ↗</small></a><a href="https://astheno-sphere.github.io/warehouse-management-research/machine.html?model=sort"><em>02 / CAD</em><img src="sort-study.svg" alt="Linjer for pallesortering"><b>Sort</b><span>Forsink et PLS-signal og følg hvordan det påvirker tilgangen på paller og antall fullførte ordrer.</span><small>Utforsk Sort 3D ↗</small></a></div><a class="run" href="https://astheno-sphere.github.io/warehouse-management-research/team.html?v=51">Åpne simuleringen ↗</a> <small>Egen studie · Simulerte data · Ulik målestokk</small></section>
 <h2>Systemene</h2>
 <p class="sub">Hvert system svarer på en arbeidsoppgave en virksomhet faktisk har. Verktøyene står under, som bevis, ikke som pynt.</p>
 <table>
@@ -103,3 +118,4 @@ td .tools{display:block;font-size:13px;color:#6b5f58;margin-top:5px}
 
 <div class="foot"><span>Arshad Akhtar Abbasia · +47 967 30 290 · arshad.a.abbasia@himolde.no</span><span>Førerkort klasse B fra India, kjøretimer i Norge for konvertering</span></div>
 </main></body></html>
+

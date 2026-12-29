@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Evidence-backed architecture of mechanical design, operational intelligence, simulation, CAD and research systems.">
+  <meta name="description" content="Arshad Abbasia’s engineering portfolio. Explore Grab and Sort in 3D, simulate a warehouse fault and follow the evidence from telemetry to repair.">
   <title>Arshad Engineering Systems</title>
   <style>
     :root{
@@ -163,7 +163,21 @@
     .cert-card b{color:var(--accent)}
     @media(max-width:1100px){.hero-tool-grid{grid-template-columns:repeat(4,1fr)}}
     @media(max-width:640px){.hero-tool-grid{grid-template-columns:repeat(2,1fr)}.hero-tool b{font-size:1.15rem}}
-  </style>
+  
+#warehouse{margin-block:48px;scroll-margin-top:80px}
+#warehouse .bench{display:grid;grid-template-columns:36% 64%;background:#101921;color:#edf5f9;border-radius:12px;overflow:hidden;margin:22px 0 16px}
+#warehouse .bench a{display:flex;flex-direction:column;color:inherit;text-decoration:none;padding:20px;min-width:0;border:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px}
+#warehouse .bench a+a{box-shadow:inset 1px 0 #ffffff24}
+#warehouse .bench a:is(:hover,:focus-visible){background-color:#203545;outline-offset:-4px}
+#warehouse .bench img{height:clamp(170px,21vw,265px);width:100%;object-fit:contain;margin:14px auto 22px}
+#warehouse .bench b{font:600 20px system-ui;color:#fff}
+#warehouse .bench span{font:15px/1.5 system-ui;color:#c2d0d8;margin:6px 0 18px;flex:1}
+#warehouse .bench small{font:600 13px system-ui;color:#f2c89d}
+#warehouse .bench em{font:12px monospace;color:#acbfc9;letter-spacing:.1em}
+#warehouse .run{display:inline-block;background:#f4ddbf;color:#201e1c;font:600 15px system-ui;padding:12px 18px;border-radius:6px;text-decoration:none}
+#warehouse .run:hover{background:#ffd09a}
+@media(max-width:650px){#warehouse .bench{grid-template-columns:1fr}#warehouse .bench a+a{box-shadow:inset 0 1px #ffffff24}#warehouse .bench img{height:155px}}
+</style>
 </head>
 <body>
   <header class="site-head">
@@ -193,7 +207,7 @@
           <p class="lede">Welcome. I am Arshad, a mechanical engineer who connects the machine to the system around it. These repositories show working chains, not a software list: real operating context becomes models, models become product requirements, and requirements become traceable engineering artefacts.</p>
           <div class="hero-actions">
             <a class="primary-action" href="arshads-portfolio.html?v=20261223" target="_blank" rel="noreferrer">Arshad's Portfolio</a>
-            <a class="secondary-action" href="#fit">See where I contribute</a>
+            <a class="secondary-action" href="#warehouse">Explore Grab + Sort</a>
           </div>
         </div>
         <aside class="hero-note">
@@ -223,7 +237,8 @@
     </div>
 
 
-    <section id="fit" class="shell fit-section" aria-labelledby="fit-title">
+    <section id="warehouse" class="shell"><h2>How long can picking continue if sorting stops?</h2><p>I built two CAD models and a warehouse simulation to explore how a fault affects deliveries. Stop Sort, watch the pallet buffer drain and test a repair against new readings.</p><div class="bench"><a href="https://astheno-sphere.github.io/warehouse-management-research/machine.html?model=grab"><em>01 / CAD</em><img src="grab-study.svg" alt="Mobile picker with twin mast"><b>Grab</b><span>Simulate a vacuum leak and see which picks the other robots can take over.</span><small>Inspect Grab 3D ↗</small></a><a href="https://astheno-sphere.github.io/warehouse-management-research/machine.html?model=sort"><em>02 / CAD</em><img src="sort-study.svg" alt="Pallet sorting lines"><b>Sort</b><span>Introduce a delayed PLC signal and track the effect on pallet supply and completed orders.</span><small>Inspect Sort 3D ↗</small></a></div><a class="run" href="https://astheno-sphere.github.io/warehouse-management-research/team.html?v=51">Run the simulation ↗</a> <small>Independent study · Simulated data · Models shown at different scales</small></section>
+<section id="fit" class="shell fit-section" aria-labelledby="fit-title">
       <div class="section-head">
         <div>
           <div class="eyebrow">Recruiter view</div>
@@ -544,3 +559,4 @@
   </script>
 </body>
 </html>
+
